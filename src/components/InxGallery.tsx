@@ -20,7 +20,7 @@ const works = [
   { file: 'work-04.webp', title: 'Butterfly floral tattoo, side view', style: 'Colour & linework' },
 ] as const;
 
-export default function InxGallery() {
+export default function InxGallery({ full = false }: { full?: boolean } = {}) {
   const photos = works.map(work => ({ src: '/images/inx/gallery/' + work.file, title: work.title, style: work.style }));
-  return <GalleryExhibition photos={photos} />;
+  return <GalleryExhibition photos={photos} full={full} />;
 }

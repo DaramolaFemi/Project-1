@@ -1,18 +1,18 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 
 type Photo = { src: string; title: string; style: string };
 
-export default function GalleryExhibition({ photos }: { photos: Photo[] }) {
-  const [expanded, setExpanded] = useState(false);
+export default function GalleryExhibition({ photos, full = false }: { photos: Photo[]; full?: boolean }) {
   const [selected, setSelected] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const close = useRef<HTMLButtonElement>(null);
   const trigger = useRef<HTMLButtonElement | null>(null);
   const open = selected !== null;
-  const visible = expanded ? photos : photos.slice(0, 6);
+  const visible = full ? photos : photos.slice(0, 6);
   const current = selected === null ? undefined : photos[selected];
 
   useEffect(() => {
@@ -35,11 +35,12 @@ export default function GalleryExhibition({ photos }: { photos: Photo[] }) {
   }
 
   return (
-    <section id="work" className="inx-gallery" aria-labelledby="inx-gallery-title">
+    <section id="work" className={`inx-gallery${full ? " inx-gallery-full" : ""}`} aria-labelledby="inx-gallery-title">
       <div className="inx-gallery-wrap">
+        {full && <Link className="inx-gallery-back" href="/#work">BACK TO HOME</Link>}
         <header className="inx-gallery-heading">
           <div><p className="inx-gallery-kicker">THE WORK / ON SKIN</p><h2 id="inx-gallery-title">MADE TO<br /><em>leave a mark.</em></h2></div>
-          <div><p>Different styles. Different stories. A collection of work from the INX studio.</p><span className="inx-gallery-label">THE INX PORTFOLIO</span></div>
+          <div><p>Different styles. Different stories. A collection of work from the INX studio.</p><span className="inx-gallery-label">{full ? `${photos.length} PHOTOGRAPHS / THE INX PORTFOLIO` : "THE INX PORTFOLIO"}</span></div>
         </header>
         <div className={`inx-gallery-exhibition${visible.length < 3 ? ' inx-gallery-pair' : ''}`}>
           {visible.map((photo, i) => (
@@ -53,9 +54,9 @@ export default function GalleryExhibition({ photos }: { photos: Photo[] }) {
           ))}
         </div>
         <div className="inx-gallery-end">
-          {photos.length > 6 && <button type="button" className="inx-gallery-more" onClick={() => setExpanded(value => !value)} aria-expanded={expanded}>{expanded ? 'SHOW LESS' : 'EXPLORE ALL THE WORK'}</button>}
-          <a className="inx-gallery-instagram" href="https://www.instagram.com/inxtattoostudio/" target="_blank" rel="noreferrer">MORE FROM INX ON INSTAGRAM</a>
-          <a className="inx-gallery-book" href="#book">MAKE IT YOURS</a>
+          {!full && <Link className="inx-gallery-more" href="/gallery">EXPLORE ALL THE WORK</Link>}
+          {full && <Link className="inx-gallery-more" href="/#artists">MEET THE ARTISTS</Link>}
+          <a className="inx-gallery-book" href={full ? "/#book" : "#book"}>MAKE IT YOURS</a>
         </div>
       </div>
       <dialog ref={dialog} className="inx-gallery-dialog" aria-label="Tattoo photograph viewer" onCancel={event => { event.preventDefault(); setSelected(null); }} onClick={event => { if (event.target === event.currentTarget) setSelected(null); }} onKeyDown={event => { if (event.key === 'ArrowLeft') { event.preventDefault(); move(-1); } if (event.key === 'ArrowRight') { event.preventDefault(); move(1); } }}>

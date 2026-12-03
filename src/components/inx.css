@@ -690,3 +690,13 @@
 .site-header.inx-header .nav-link[aria-current="page"]{color:#ffd500}
 .site-header.inx-header .nav-link[aria-current="page"]::after{transform:scaleX(1)}
 @media(min-width:768px) and (max-width:1050px){.site-header.inx-header .nav-links{gap:clamp(9px,1.4vw,16px)}}
+
+/* Compact footer contact marks and signature; no layout changes elsewhere. */
+.inx-print-footer .inx-footer-contact-icons{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px}
+.inx-print-footer .inx-footer-contact-icons>a,.inx-print-footer .inx-footer-contact-icons>span{display:grid;place-items:center;width:34px;height:34px;border:1px solid #111;color:#111;background:transparent;transition:background .2s,color .2s}
+.inx-print-footer .inx-footer-contact-icons>a:hover,.inx-print-footer .inx-footer-contact-icons>a:focus-visible{background:#ffd500;color:#111}
+.inx-print-footer .inx-footer-contact-icons>span{opacity:.42;cursor:default}
+.inx-print-footer .inx-footer-bottom .inx-designer-credit{display:inline-block;text-transform:none;white-space:nowrap;letter-spacing:.015em}
+.inx-print-footer .inx-designer-credit strong{font-weight:900;color:#ffd500}
+.inx-print-footer .inx-designer-credit:hover{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:767px){.inx-print-footer .inx-footer-contact-icons{grid-column:2;grid-row:2;gap:4px}.inx-print-footer .inx-footer-contact-icons>a,.inx-print-footer .inx-footer-contact-icons>span{width:32px;height:32px}.inx-print-footer .inx-footer-contact-icons svg{width:17px;height:17px}.inx-print-footer .inx-footer-bottom .inx-designer-credit{font-size:8px}.inx-print-footer .inx-footer-bottom{flex-wrap:wrap}}
