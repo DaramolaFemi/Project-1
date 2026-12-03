@@ -8,7 +8,7 @@ import { cameraPose, partPose, smooth, mix, curve, parts, type PartName, type Po
 import { Component, useEffect, useRef, type MutableRefObject, type ReactNode } from 'react';
 import * as THREE from 'three';
 
-export type InstrumentState = { progress: number; pointerX: number; pointerY: number; mobile: boolean; reduced: boolean; invalidate: (() => void) | null };
+export type InstrumentState = { progress: number; pointerX: number; pointerY: number; hoverBounds: { left: number; top: number; right: number; bottom: number } | null; mobile: boolean; reduced: boolean; invalidate: (() => void) | null };
 type SceneProps = { motion: MutableRefObject<InstrumentState>; registerInvalidate: (invalidate: (() => void) | null) => void };
 const steel = { color: '#b4b9bb', metalness: 1, roughness: 0.17 };
 const enamel = { color: '#171819', metalness: 0.82, roughness: 0.24 };
@@ -48,6 +48,7 @@ function Instrument({ motion, registerInvalidate }: SceneProps) {
   const assembly = useRef<THREE.Group>(null);
   const shadow = useRef<THREE.Mesh<THREE.PlaneGeometry,THREE.ShadowMaterial>>(null);
   const pointer = useRef({ x: 0, y: 0 });
+  const projected = useRef(new THREE.Vector3());
   const { invalidate, camera, gl, size } = useThree();
   const mobile = motion.current.mobile;
   useEffect(() => {
@@ -63,23 +64,28 @@ function Instrument({ motion, registerInvalidate }: SceneProps) {
       gl.domElement.removeEventListener('webglcontextrestored', restored);
     };
   }, [invalidate, registerInvalidate, gl]);
-  useFrame(() => {
+  useFrame((_, delta) => {
     if (!assembly.current) return;
     const m=motion.current;
     const p=m.reduced?0:m.progress;
     const c=cameraPose(p,mobile);
     const unlock=smooth(p,.12,.28);
     const bodyOpen=smooth(p,.28,.55);
-    const pointerWeight=(1-smooth(p,0,.12))*(mobile||m.reduced?0:1);
-    pointer.current.x=THREE.MathUtils.lerp(pointer.current.x,m.pointerX*pointerWeight,.075);
-    pointer.current.y=THREE.MathUtils.lerp(pointer.current.y,m.pointerY*pointerWeight,.075);
+    // Cursor motion is independent of the scroll-driven part choreography.
+    const pointerWeight=(1-smooth(p,.075,.12))*(mobile||m.reduced?0:1);
+    const targetX=m.pointerX*pointerWeight, targetY=m.pointerY*pointerWeight;
+    const dt=Math.min(delta,.05);
+    pointer.current.x=THREE.MathUtils.damp(pointer.current.x,targetX,9,dt);
+    pointer.current.y=THREE.MathUtils.damp(pointer.current.y,targetY,9,dt);
+    if(Math.abs(pointer.current.x-targetX)<.001)pointer.current.x=targetX;
+    if(Math.abs(pointer.current.y-targetY)<.001)pointer.current.y=targetY;
     const perspective=camera as THREE.PerspectiveCamera;
     const aspect=size.width/size.height;
     const viewportWorld=2*10.8*Math.tan(THREE.MathUtils.degToRad(40/2))*aspect;
     // It begins beside the copy, then travels into the centre before it opens.
     const restX=mobile?0:viewportWorld*mix(aspect<1?.18:.335,aspect<1?.12:.225,smooth(p,0,.12))*(1-smooth(p,.18,.55));
     assembly.current.position.set(restX,mobile?mix(-2,0,smooth(p,.12,.34)):.18,0);
-    assembly.current.rotation.set(.10+pointer.current.y*.07, -.48+unlock*.32+bodyOpen*.12+pointer.current.x*.1, -.36+unlock*.17);
+    assembly.current.rotation.set(.10+pointer.current.y*.18, -.48+unlock*.32+bodyOpen*.12+pointer.current.x*.48, -.36+unlock*.17);
     // Give the opening pose the same visual weight as the reference composition.
     assembly.current.scale.setScalar(mobile?mix(1.7,1.16,smooth(p,.28,.58)):1.34);
     const refs:Record<PartName,THREE.Group|null>={body:body.current,coilA:coilA.current,coilB:coilB.current,armature:armature.current,grip:grip.current,cartridge:cartridge.current,cam:cam.current,connector:connector.current};
@@ -105,7 +111,20 @@ function Instrument({ motion, registerInvalidate }: SceneProps) {
     perspective.up.set(Math.sin(c.roll),Math.cos(c.roll),0);
     perspective.lookAt(mobile?0:c.x*.22,0,c.z-10);
     perspective.updateProjectionMatrix();
-    if(Math.abs(pointer.current.x-m.pointerX*pointerWeight)>.001||Math.abs(pointer.current.y-m.pointerY*pointerWeight)>.001)invalidate();
+    // Project a fixed envelope around the assembled model into the canvas.
+    // It does not chase the rotating object or intercept the HTML action buttons.
+    if(!mobile&&!m.reduced&&p<.12){
+      perspective.updateMatrixWorld();
+      let left=1,top=1,right=0,bottom=0;
+      for(const x of [-1.85,1.85])for(const y of [-3.0,2.45])for(const z of [-.85,.85]){
+        const point=projected.current.set(restX+x,.18+y,z).project(perspective);
+        const px=(point.x+1)*.5,py=(1-point.y)*.5;
+        left=Math.min(left,px);right=Math.max(right,px);
+        top=Math.min(top,py);bottom=Math.max(bottom,py);
+      }
+      m.hoverBounds={left:Math.max(0,left),right:Math.min(1,right),top:Math.max(0,top),bottom:Math.min(1,bottom)};
+    }else m.hoverBounds=null;
+    if(pointer.current.x!==targetX||pointer.current.y!==targetY)invalidate();
   });
   return <>
     {!mobile&&<mesh ref={shadow} receiveShadow position={[0,-2.4,0]} rotation={[-Math.PI/2,0,0]}><planeGeometry args={[18,16]} /><shadowMaterial transparent opacity={.28} /></mesh>}

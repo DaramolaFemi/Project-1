@@ -15,7 +15,7 @@ export default function Hero() {
   const studioReveal = useRef<HTMLDivElement>(null);
   const workbenchReveal = useRef<HTMLDivElement>(null);
   const machineStage = useRef<HTMLDivElement>(null);
-  const motion = useRef<InstrumentState>({ progress: 0, pointerX: 0, pointerY: 0, mobile: false, reduced: false, invalidate: null });
+  const motion = useRef<InstrumentState>({ progress: 0, pointerX: 0, pointerY: 0, hoverBounds: null, mobile: false, reduced: false, invalidate: null });
   const registerInvalidate = useCallback((invalidate: (() => void) | null) => { motion.current.invalidate = invalidate; }, []);
   const [sceneKey, setSceneKey] = useState('initial');
   useEffect(() => {
@@ -26,10 +26,14 @@ export default function Hero() {
       motion.current.mobile = !!mobile;
       motion.current.reduced = !!reduced;
       motion.current.progress = 0;
+      motion.current.pointerX = 0;
+      motion.current.pointerY = 0;
+      motion.current.hoverBounds = null;
       setSceneKey(`${mobile}-${reduced}`);
       if (reduced) return;
       const updateFrame = () => {
         const p = motion.current.progress;
+        if (p >= .12) { motion.current.pointerX = 0; motion.current.pointerY = 0; motion.current.hoverBounds = null; }
         const pin = section.current?.querySelector('.hero-pin');
         if (pin) {
           // The room arrives as a physical camera move, not a graphic wipe.
@@ -61,7 +65,6 @@ export default function Hero() {
         .to('.hero-word-a', { xPercent: -22, yPercent: 28, rotation: 3, opacity: .08, duration: .18 }, .36)
         .to('.hero-word-place', { xPercent: 25, yPercent: 22, rotation: -3, opacity: .08, duration: .18 }, .36)
         .to('.hero-copy', { opacity: 0, duration: .07 }, .56)
-        .to('.hero-edition', { opacity: 0, duration: .12 }, .31)
         .fromTo('.unlock-note', { opacity: 0 }, { opacity: 1, duration: .06 }, .19)
         .to('.unlock-note', { opacity: 0, duration: .09 }, .28)
         .fromTo('.studio-title', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .09 }, .68)
@@ -77,15 +80,26 @@ export default function Hero() {
   }, []);
   return <section ref={section} className="hero-sequence cinematic-hero" aria-label="An instrument made for permanence" id="machine" data-progress="0">
     <div className="hero-pin" onPointerMove={event => {
-      motion.current.pointerX = event.clientX / window.innerWidth * 2 - 1;
-      motion.current.pointerY = event.clientY / window.innerHeight * 2 - 1;
-      motion.current.invalidate?.();
+      const m = motion.current;
+      const bounds = m.hoverBounds;
+      const rect = event.currentTarget.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / Math.max(1, rect.width);
+      const y = (event.clientY - rect.top) / Math.max(1, rect.height);
+      const overMachine = event.pointerType === 'mouse' && !m.mobile && !m.reduced && m.progress < .12 && bounds &&
+        x >= bounds.left && x <= bounds.right && y >= bounds.top && y <= bounds.bottom;
+      if (overMachine && bounds) {
+        m.pointerX = Math.max(-1, Math.min(1, (x - bounds.left) / (bounds.right - bounds.left) * 2 - 1));
+        m.pointerY = Math.max(-1, Math.min(1, (y - bounds.top) / (bounds.bottom - bounds.top) * 2 - 1));
+      } else {
+        m.pointerX = 0;
+        m.pointerY = 0;
+      }
+      m.invalidate?.();
     }} onPointerLeave={() => { motion.current.pointerX = 0; motion.current.pointerY = 0; motion.current.invalidate?.(); }}>
       <div className="hero-atmosphere" aria-hidden="true" />
       <div className="machine-orbits" aria-hidden="true"><i /><i /><i /></div>
       <div ref={studioReveal} className="studio-reveal" aria-hidden="true"><div className="studio-title"><span className="mono">INX / THE CRAFT</span><strong>Not a<br />machine job.</strong><p>An instrument. An artist.<br />A mark of your own.</p></div></div>
       <div ref={workbenchReveal} className="workbench-reveal" aria-hidden="true"><div className="bench-title"><span className="mono">01 / THE WORK BEGINS BEFORE THE NEEDLE</span><strong>Precision.<br /><em>Then expression.</em></strong></div></div>
-      <div className="hero-edition mono" aria-hidden="true">INX / CHAPTER II <span>THE ART OF MAKING A MARK</span></div>
       <div className="hero-copy">
         <p className="hero-kicker"><span /> The instrument is only the beginning.</p>
         <h2 className="hero-title"><span className="hero-word hero-word-give">Make</span>{' '}<span className="hero-word hero-word-it">it</span><br /><span className="hero-word hero-word-a">your</span>{' '}<span className="hero-word hero-word-place">own<span className="period">.</span></span></h2>

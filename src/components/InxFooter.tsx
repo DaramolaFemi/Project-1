@@ -5,8 +5,8 @@ const email = process.env.NEXT_PUBLIC_INX_EMAIL;
 
 export default function InxFooter() {
   return (
-    <footer className="inx-burnt-footer" aria-label="INX studio information">
-      <div className="inx-burn-edge" aria-hidden="true" />
+    <footer className="inx-print-footer" aria-label="INX studio information">
+      <div className="inx-print-edge" aria-hidden="true" />
       <div className="inx-footer-sheet">
         <div className="inx-footer-intro">
           <p className="inx-footer-kicker">LINCOLN / INDEPENDENT TATTOO STUDIO</p>

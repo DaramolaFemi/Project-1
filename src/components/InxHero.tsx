@@ -19,15 +19,15 @@ export default function InxHero() {
         <div className="inx-edge-ink inx-edge-ink-right" />
         <div className="inx-art-wordmark">INX</div>
         <div className="inx-art-scratches" />
-        <div className="inx-art-crown" />
         <div className="inx-art-drips" />
       </div>
       <div className="inx-lightning" aria-hidden="true"><i /><i /></div>
       <div className="inx-opening-inner">
         <div className="inx-hero-copy">
+          <span className="inx-copy-crown" aria-hidden="true" />
           <p className="inx-hero-kicker"><span aria-hidden="true" /> INDEPENDENT TATTOO STUDIO / LINCOLN, UK</p>
           <h1 id="inx-headline" className="inx-headline"><span>NOT YOUR</span><span>AVERAGE</span><span className="inx-headline-accent"><b>STUDIO.</b></span></h1>
-          <p className="inx-hero-description">Tattoos, piercings, speciality coffee.<br /> <strong>9 resident artists</strong> in Lincoln.</p>
+          <p className="inx-hero-description">Tattoos, piercings, speciality coffee.<br /> <strong>9 resident artists in Lincoln.</strong></p>
           <div className="inx-actions">
             <a className="inx-button inx-button-yellow" href="#book">BOOK NOW</a>
             <a className="inx-button inx-button-outline" href="#artists">MEET THE ARTISTS</a>
