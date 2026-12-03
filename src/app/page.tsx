@@ -26,21 +26,21 @@ export default function Home() {
       <main>
         <InxHero />
         <Hero />
-        <section id="studio" className="inx-interim inx-studio-intro">
-          <div className="inx-interim-inner inx-studio-desktop">
-            <h2>Who TF are we?</h2>
-            <div><p>Not your average studio. Not your average team. An independent tattoo studio in Lincoln with different artists, different styles, piercings and speciality coffee.</p><div className="inx-links"><Link href="/who-we-are">Get to know INX</Link></div></div>
-          </div>
-          <div className="inx-studio-mobile">
+        <section id="studio" className="inx-studio-intro" aria-labelledby="inx-studio-title">
+          <div className="inx-studio-panel">
             <div className="inx-studio-flash" aria-hidden="true" />
-            <p className="inx-studio-eyebrow">LINCOLN / THE PEOPLE BEHIND INX</p>
-            <h2>WHO TF<br /><span>ARE WE?</span></h2>
-            <p className="inx-studio-lead">Not your average studio.<br />Not your average team.</p>
-            <div className="inx-studio-story">
-              <p>INX is an independent tattoo studio in Lincoln, home to artists who approach the same craft in very different ways. From delicate florals to heavy blackwork, there is room for more than one kind of expression here.</p>
-              <p>Come for the ink, a piercing or a proper coffee. Bring an idea, find the artist who gets it, and make something that belongs to you.</p>
+            <div className="inx-studio-title-block">
+              <p className="inx-studio-eyebrow">LINCOLN / THE PEOPLE BEHIND INX</p>
+              <h2 id="inx-studio-title">WHO TF<br /><span>ARE WE?</span></h2>
+              <p className="inx-studio-lead">Not your average studio.<br />Not your average team.</p>
             </div>
-            <Link className="inx-studio-read" href="/who-we-are">GET TO KNOW INX</Link>
+            <div className="inx-studio-copy-block">
+              <div className="inx-studio-story">
+                <p>INX is an independent tattoo studio in Lincoln, home to artists who approach the same craft in very different ways. From delicate florals to heavy blackwork, there is room for more than one kind of expression here.</p>
+                <p>Come for the ink, a piercing or a proper coffee. Bring an idea, find the artist who gets it, and make something that belongs to you.</p>
+              </div>
+              <Link className="inx-studio-read" href="/who-we-are">GET TO KNOW INX</Link>
+            </div>
             <p className="inx-studio-footnote">TATTOOS / PIERCINGS / SPECIALITY COFFEE</p>
           </div>
         </section>

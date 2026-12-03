@@ -4,11 +4,11 @@ import './inx.css';
 
 // Original INX photographs supplied for the concept, optimised without altering the artwork.
 const artwork = [
-  { key: 'main', file: 'floral-back.webp', alt: 'Fine-line floral and dragonfly back tattoo', size: '(max-width: 767px) 52vw, 32vw' },
-  { key: 'bird', file: 'bird.webp', alt: 'Detailed black-and-grey bird tattoo', size: '(max-width: 767px) 34vw, 17vw' },
+  { key: 'main', file: 'floral-back.webp', alt: 'Fine-line floral and dragonfly back tattoo', size: '(max-width: 767px) 54vw, 32vw' },
+  { key: 'bird', file: 'bird.webp', alt: 'Detailed black-and-grey bird tattoo', size: '(max-width: 767px) 39vw, 17vw' },
   { key: 'flower', file: 'peony.webp', alt: 'Illustrative peony tattoo', size: '(max-width: 767px) 34vw, 18vw' },
   { key: 'tarot', file: 'tarot.webp', alt: 'Tarot-inspired hourglass and eye tattoo', size: '(max-width: 767px) 24vw, 13vw' },
-  { key: 'butterfly', file: 'butterfly.webp', alt: 'Butterfly tattoo with decorative floral wings', size: '(max-width: 767px) 38vw, 20vw' },
+  { key: 'butterfly', file: 'butterfly.webp', alt: 'Butterfly tattoo with decorative floral wings', size: '(max-width: 767px) 42vw, 20vw' },
 ] as const;
 
 export default function InxHero() {
