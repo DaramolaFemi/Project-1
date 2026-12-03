@@ -23,6 +23,7 @@ export default function WhoWeAre() {
             <h1 id="about-title">WHO THE<br /><span>FUCK</span> ARE WE?</h1>
             <p className="inx-about-lead">Not your average studio.<br />Not your average team.</p>
             <p>INX brings tattooing, body piercing and speciality coffee together in Lincoln. Different artists, different tastes, different ways of making a mark.</p>
+            <p className="inx-about-mobile-story">The studio is a collective of individual approaches, from delicate ornamental work to large-scale black and grey. Whether you have a fully formed idea or are just beginning to explore a design, the starting point is finding the artist whose work feels right for you.</p>
             <a className="inx-about-cta" href="/#artists">MEET THE ARTISTS</a>
           </div>
           <div className="inx-about-visual">
