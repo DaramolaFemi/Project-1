@@ -1,38 +1,55 @@
 import Image from 'next/image';
 import Header from '@/components/Header';
+import InxHero from '@/components/InxHero';
 import Hero from '@/components/Hero';
-import Gallery from '@/components/Gallery';
-import BookingForm from '@/components/BookingForm';
-import StudioSection from '@/components/StudioSection';
-import ArtistsSection from '@/components/ArtistsSection';
-import VisitSection from '@/components/VisitSection';
+
+// The previous Nocturne lower sections remain in the repository. For this
+// first INX preview, truthful interim links replace the fictional profiles
+// and studio photographs until each new section is designed.
+const artists = [
+  ['Matt Egan', 'mattegantattoo', 'https://www.getink.app/artists/mattegantattoo'],
+  ['Victoria Egan', 'victoriaegantattoo', ''],
+  ['Naomi Pigott', 'naomi.inx_', 'https://www.getink.app/artists/naomi.inx'],
+  ['Luke Washington', 'washingtonink', ''],
+  ['Lily May / Bugz', 'bugz_tattoo', ''],
+  ['Miki Peach', 'mikipeachtattoo', 'https://www.getink.app/artists/mikipeachtattoo'],
+  ['Zoey Levi', 'zoeylevi_tattoo', ''],
+  ['Todd', 'todds_ink', 'https://www.getink.app/artists/todds_ink'],
+] as const;
+const instagram = 'https://www.instagram.com/inxtattoostudio/';
 export default function Home() {
   return (
     <>
       <Header />
       <main>
+        <InxHero />
         <Hero />
-        <StudioSection />
-        <ArtistsSection />
-        <section id="work" className="selected-work section-wrap">
-          <div className="section-heading"><p className="section-label">On the skin</p><span className="mono">A small tattoo atlas / 01—06</span></div>
-          <div className="work-intro"><div><p className="work-intro-kicker mono">SIX ORIGINAL PIECES / ONE OF ONE</p><h2>Drawn for<br />a body<span className="period">.</span></h2></div><p>Every piece begins with a person, then finds the line only their body can hold. No flash sheets. No second copies.</p></div>
-          <Gallery />
-          <p className="gallery-end mono">Six different bodies, six different pieces. Select a photograph to see its artist, placement, and the thinking behind it.</p>
-        </section>
-        <section className="appointment" id="appointment">
-          <Image className="appointment-backdrop" src="/images/process-desk-light.webp" alt="" fill sizes="100vw" />
-          <div className="appointment-wash" aria-hidden="true" />
-          <div className="section-wrap appointment-wrap">
-            <div className="section-heading"><p className="section-label">How it happens</p><span className="mono">A clear process. Room to think.</span></div>
-            <div className="appointment-layout"><h2>We start<br />with a talk.</h2><div className="steps"><article><span className="step-number">I</span><div><h3>Tell us the idea</h3><p>Bring a reference, a rough sketch, a place, a person, or just a few words. We can work with a beginning.</p></div></article><article><span className="step-number">II</span><div><h3>Draw it together</h3><p>Your artist designs for your body, not a blank page. We make changes with you until the piece feels right.</p></div></article><article><span className="step-number">III</span><div><h3>Make a day of it</h3><p>We set aside time for one client at a time. You leave with clear aftercare and a way to reach us while it heals.</p></div></article></div></div>
-            <div className="appointment-bottom"><span>No borrowed designs. No need to decide today.</span><a className="button button-dark" href="#book">Tell us your idea</a></div>
+        <section id="studio" className="inx-interim">
+          <div className="inx-interim-inner">
+            <h2>Who TF are we?</h2>
+            <div><p>Not your average studio. Not your average team. An independent tattoo studio in Lincoln with different artists, different styles, piercings and speciality coffee.</p><div className="inx-links"><a href={instagram} target="_blank" rel="noreferrer">Meet INX on Instagram</a></div></div>
           </div>
         </section>
-        <VisitSection />
-        <section id="book" className="booking section-wrap"><div className="booking-intro"><p className="section-label">Start here</p><h2>What have<br />you been<br />thinking about?</h2><p>A few lines is plenty. We’ll take it from there.</p></div><BookingForm /></section>
+        <section id="artists" className="inx-interim inx-interim-dark">
+          <div className="inx-interim-inner">
+            <h2>Different hands.<br />Different marks.</h2>
+            <div><p>Explore the artists and find the person whose work speaks to you.</p><div className="inx-links">{artists.map(([name, handle]) => <a key={handle} href={`https://www.instagram.com/${handle}/`} target="_blank" rel="noreferrer">{name}</a>)}</div></div>
+          </div>
+        </section>
+        <section id="work" className="inx-interim">
+          <div className="inx-interim-inner"><h2>Made to leave a mark.</h2><div><p>From delicate linework to bold black and grey, explore recent work from the INX team.</p><div className="inx-links"><a href={instagram} target="_blank" rel="noreferrer">Explore the work</a></div></div></div>
+        </section>
+        <section id="piercing" className="inx-interim inx-interim-dark">
+          <div className="inx-interim-inner"><h2>More than ink.</h2><div><p>Body piercing with Zoey Levi.</p><div className="inx-links"><a href="https://www.instagram.com/zoeylevi_piercing/" target="_blank" rel="noreferrer">Explore piercing</a></div></div></div>
+        </section>
+        <section id="coffee" className="inx-interim">
+          <div className="inx-interim-inner"><h2>Ink meets coffee.</h2><div><p>Discover INX Coffee Co. and its speciality coffee.</p><div className="inx-links"><a href="https://www.instagram.com/inxcoffeeco/" target="_blank" rel="noreferrer">Explore INX Coffee Co.</a></div></div></div>
+        </section>
+        <section id="book" className="inx-interim inx-interim-dark">
+          <div className="inx-interim-inner"><h2>Make it yours.</h2><div><p>Enquire with your chosen artist. Walk-ins available, subject to artist availability.</p><div className="inx-links">{artists.map(([name, handle, booking]) => <a key={handle} href={booking || `https://www.instagram.com/${handle}/`} target="_blank" rel="noreferrer">{name}</a>)}</div></div></div>
+        </section>
       </main>
-      <footer className="footer"><div className="footer-inner section-wrap"><a className="footer-wordmark" href="#top">NOCTURNE<span>TATTOO HOUSE</span></a><p className="footer-statement">Bring the idea.<br />We’ll make room for it.</p><a className="footer-conversation" href="#book"><span className="footer-marker" aria-hidden="true" /><span className="footer-conversation-title">Start the conversation</span><span className="footer-conversation-copy mono">Personal tattoos, made with you.<br />From first thought to final line.</span></a><div className="footer-meta mono"><span>© 2026 Nocturne Tattoo House</span><span>Private work. By appointment.</span><a href="#top">Back to the top <i aria-hidden="true" /></a></div></div></footer>
+      <footer className="inx-footer"><a href="#top" aria-label="INX, back to top"><Image src="/inx-logo.svg" width={100} height={46} alt="INX" unoptimized /></a><span>INX TATTOO STUDIO / LINCOLN, UK</span><a href={instagram} target="_blank" rel="noreferrer">INSTAGRAM</a></footer>
     </>
   );
 }
