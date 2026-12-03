@@ -5,6 +5,7 @@ import InxHero from '@/components/InxHero';
 import Hero from '@/components/Hero';
 import InxArtistCarousel from '@/components/InxArtistCarousel';
 import InxReviews from '@/components/InxReviews';
+import InxGallery from '@/components/InxGallery';
 
 // The previous Nocturne lower sections remain in the repository. For this
 // first INX preview, truthful interim links replace the fictional profiles
@@ -19,7 +20,6 @@ const artists = [
   ['Zoey Levi', 'zoeylevi_tattoo', ''],
   ['Todd', 'todds_ink', 'https://www.getink.app/artists/todds_ink'],
 ] as const;
-const instagram = 'https://www.instagram.com/inxtattoostudio/';
 export default function Home() {
   return (
     <>
@@ -49,9 +49,7 @@ export default function Home() {
           <InxArtistCarousel />
         </section>
         <InxReviews />
-        <section id="work" className="inx-interim">
-          <div className="inx-interim-inner"><h2>Made to leave a mark.</h2><div><p>From delicate linework to bold black and grey, explore recent work from the INX team.</p><div className="inx-links"><a href={instagram} target="_blank" rel="noreferrer">Explore the work</a></div></div></div>
-        </section>
+        <InxGallery />
         <section id="piercing" className="inx-interim inx-interim-dark">
           <div className="inx-interim-inner"><h2>More than ink.</h2><div><p>Body piercing with Zoey Levi.</p><div className="inx-links"><a href="https://www.instagram.com/zoeylevi_piercing/" target="_blank" rel="noreferrer">Explore piercing</a></div></div></div>
         </section>
