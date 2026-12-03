@@ -679,3 +679,6 @@
 }
 @media(hover:hover) and (pointer:fine){.inx-flash-card:hover .inx-flash-portrait img{transform:scale(1.035)}}
 @media(prefers-reduced-motion:reduce){.inx-flash-portrait img{transition:none}}
+
+/* Luke's environmental portrait: keep his face in view within the wide card crop. */
+.inx-portrait-luke img{object-position:50% 54%}
