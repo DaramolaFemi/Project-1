@@ -1,9 +1,10 @@
 import Image from 'next/image';
+import Link from 'next/link';
 const studioInstagram = 'https://www.instagram.com/inxtattoostudio/';
 const phone = process.env.NEXT_PUBLIC_INX_PHONE;
 const email = process.env.NEXT_PUBLIC_INX_EMAIL;
 
-export default function InxFooter() {
+export default function InxFooter({ homeHref = "" }: { homeHref?: string } = {}) {
   return (
     <footer className="inx-print-footer" aria-label="INX studio information">
       <div className="inx-print-edge" aria-hidden="true" />
@@ -12,16 +13,16 @@ export default function InxFooter() {
           <p className="inx-footer-kicker">LINCOLN / INDEPENDENT TATTOO STUDIO</p>
           <h2>NOT YOUR<br /><em>AVERAGE TEAM.</em></h2>
           <p>Different hands, different styles. Tattoos, piercings and speciality coffee. A place to make your own mark.</p>
-          <a href="#book" className="inx-footer-cta">MAKE IT YOURS</a>
+          <a href={`${homeHref}#book`} className="inx-footer-cta">MAKE IT YOURS</a>
         </div>
         <div className="inx-footer-directory">
           <nav aria-label="Explore INX">
             <h3>The studio</h3>
-            <a href="#studio">Who TF are we?</a>
-            <a href="#artists">The artists</a>
-            <a href="#work">Tattoo work</a>
-            <a href="#piercing">Piercings</a>
-            <a href="#coffee">INX Coffee Co.</a>
+            <Link href="/who-we-are">Who TF are we?</Link>
+            <a href={`${homeHref}#artists`}>The artists</a>
+            <a href={`${homeHref}#work`}>Tattoo work</a>
+            <a href={`${homeHref}#piercing`}>Piercings</a>
+            <a href={`${homeHref}#coffee`}>INX Coffee Co.</a>
           </nav>
           <nav aria-label="Stories and socials">
             <h3>Off the skin</h3>
@@ -29,7 +30,7 @@ export default function InxFooter() {
             <a href="https://www.instagram.com/inxtattoostudio/p/Df3A1RMCC3n/" target="_blank" rel="noreferrer">Meet the team</a>
             <a href="https://www.instagram.com/inxcoffeeco/" target="_blank" rel="noreferrer">Coffee stories</a>
             <a href="https://www.instagram.com/stories/highlights/18105765298673922/" target="_blank" rel="noreferrer">DA RULES</a>
-            <a href="#book">Book a tattoo</a>
+            <a href={`${homeHref}#book`}>Book a tattoo</a>
           </nav>
           <div className="inx-footer-contact">
             <h3>Find us</h3>

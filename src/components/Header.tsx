@@ -11,7 +11,7 @@ const destinations = [
   { id: 'coffee', label: 'Coffee' },
 ] as const;
 
-export default function Header() {
+export default function Header({ homeHref = "", skipTarget = "#studio" }: { homeHref?: string; skipTarget?: string } = {}) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState('');
@@ -93,10 +93,10 @@ export default function Header() {
 
   return (
     <>
-      <a className="skip-link" href="#studio">Skip introduction</a>
+      <a className="skip-link" href={skipTarget}>Skip introduction</a>
       <header className={`site-header inx-header${scrolled ? ' is-scrolled' : ''}${open ? ' is-menu-open' : ''}`}>
         <div className="header-frame">
-          <a ref={brand} className="wordmark" href="#top" aria-label="INX Tattoo Studio, return to top" onClick={closeMenu}>
+          <a ref={brand} className="wordmark" href={`${homeHref}#top`} aria-label="INX Tattoo Studio, return to top" onClick={closeMenu}>
             <Image className="inx-logo" src="/inx-logo.svg" width={156} height={72} alt="INX" priority unoptimized /><span className="inx-logo-caption">TATTOO STUDIO<br />LINCOLN, UK</span>
           </a>
 
@@ -107,12 +107,12 @@ export default function Header() {
             </div>
             <div className="nav-links">
               {destinations.map(({ id, label }) => (
-                <a key={id} className="nav-link" href={`#${id}`} aria-current={active === id ? 'location' : undefined} onClick={closeMenu}>
+                <a key={id} className="nav-link" href={`${homeHref}#${id}`} aria-current={active === id ? 'location' : undefined} onClick={closeMenu}>
                   <span className="nav-name">{label}</span>
                 </a>
               ))}
             </div>
-            <a className="nav-book nav-book-mobile" href="#book" aria-label="Start a tattoo enquiry" onClick={closeMenu}>
+            <a className="nav-book nav-book-mobile" href={`${homeHref}#book`} aria-label="Start a tattoo enquiry" onClick={closeMenu}>
               <span>Book</span><span className="nav-book-mark" aria-hidden="true" />
             </a>
             <div className="nav-mobile-foot mono" aria-hidden="true">
@@ -120,7 +120,7 @@ export default function Header() {
             </div>
           </nav>
 
-          <a className="nav-book nav-book-desktop" href="#book" aria-label="Start a tattoo enquiry" aria-current={active === 'book' ? 'location' : undefined}>
+          <a className="nav-book nav-book-desktop" href={`${homeHref}#book`} aria-label="Start a tattoo enquiry" aria-current={active === 'book' ? 'location' : undefined}>
             <span className="inx-book-cover"><small>INX / APPOINTMENTS</small><strong>BOOK</strong></span><span className="inx-book-pages" aria-hidden="true" />
           </a>
           <button

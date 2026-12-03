@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import './inx.css';
 
 // Original INX photographs supplied for the concept, optimised without altering the artwork.
@@ -28,7 +29,7 @@ export default function InxHero() {
           <p className="inx-hero-kicker"><span aria-hidden="true" /> INDEPENDENT TATTOO STUDIO / LINCOLN, UK</p>
           <h1 id="inx-headline" className="inx-headline"><span>NOT YOUR</span><span>AVERAGE</span><span className="inx-headline-accent"><b>STUDIO.</b></span></h1>
           <p className="inx-hero-description">Tattoos, piercings, speciality coffee.<br /> <strong>9 resident artists in Lincoln.</strong></p>
-          <div className="inx-actions">
+          <div className="inx-actions inx-actions-desktop">
             <a className="inx-button inx-button-yellow" href="#book">BOOK NOW</a>
             <a className="inx-button inx-button-outline" href="#artists">MEET THE ARTISTS</a>
           </div>
@@ -46,7 +47,11 @@ export default function InxHero() {
           })}
           <div className="inx-walkin">WALK-INS<br />WELCOME<span aria-hidden="true" /></div>
           <div className="inx-location">LINCOLN, UK</div>
-          <a className="inx-about-sticker" href="#studio">WHO TF<br />ARE WE?</a>
+          <Link className="inx-about-sticker" href="/who-we-are">WHO TF<br />ARE WE?</Link>
+        </div>
+        <div className="inx-actions inx-actions-mobile">
+          <a className="inx-button inx-button-yellow" href="#book">BOOK NOW</a>
+          <a className="inx-button inx-button-outline" href="#artists">MEET THE ARTISTS</a>
         </div>
       </div>
       <div className="inx-hero-footer">

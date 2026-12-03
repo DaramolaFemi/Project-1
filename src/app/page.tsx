@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import InxFooter from '@/components/InxFooter';
 import Header from '@/components/Header';
 import InxHero from '@/components/InxHero';
@@ -27,7 +28,7 @@ export default function Home() {
         <section id="studio" className="inx-interim">
           <div className="inx-interim-inner">
             <h2>Who TF are we?</h2>
-            <div><p>Not your average studio. Not your average team. An independent tattoo studio in Lincoln with different artists, different styles, piercings and speciality coffee.</p><div className="inx-links"><a href={instagram} target="_blank" rel="noreferrer">Meet INX on Instagram</a></div></div>
+            <div><p>Not your average studio. Not your average team. An independent tattoo studio in Lincoln with different artists, different styles, piercings and speciality coffee.</p><div className="inx-links"><Link href="/who-we-are">Get to know INX</Link></div></div>
           </div>
         </section>
         <section id="artists" className="inx-interim inx-interim-dark">
