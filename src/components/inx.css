@@ -682,3 +682,6 @@
 
 /* Luke's environmental portrait: keep his face in view within the wide card crop. */
 .inx-portrait-luke img{object-position:50% 54%}
+
+/* Desktop: remove only the oversized bottom wordmark and ink spikes. */
+@media(min-width:768px){.inx-opening .inx-art-wordmark,.inx-opening .inx-art-drips{display:none}}
