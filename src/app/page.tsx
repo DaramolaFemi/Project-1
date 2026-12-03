@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import InxFooter from '@/components/InxFooter';
 import Header from '@/components/Header';
 import InxHero from '@/components/InxHero';
 import Hero from '@/components/Hero';
@@ -49,7 +49,7 @@ export default function Home() {
           <div className="inx-interim-inner"><h2>Make it yours.</h2><div><p>Enquire with your chosen artist. Walk-ins available, subject to artist availability.</p><div className="inx-links">{artists.map(([name, handle, booking]) => <a key={handle} href={booking || `https://www.instagram.com/${handle}/`} target="_blank" rel="noreferrer">{name}</a>)}</div></div></div>
         </section>
       </main>
-      <footer className="inx-footer"><a href="#top" aria-label="INX, back to top"><Image src="/inx-logo.svg" width={100} height={46} alt="INX" unoptimized /></a><span>INX TATTOO STUDIO / LINCOLN, UK</span><a href={instagram} target="_blank" rel="noreferrer">INSTAGRAM</a></footer>
+      <InxFooter />
     </>
   );
 }

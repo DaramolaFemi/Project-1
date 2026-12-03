@@ -13,27 +13,34 @@ const artwork = [
 export default function InxHero() {
   return (
     <section className="inx-opening" id="top" aria-labelledby="inx-headline">
+      <div className="inx-hero-art" aria-hidden="true">
+        <div className="inx-sculpture" />
+        <div className="inx-edge-ink inx-edge-ink-left" />
+        <div className="inx-edge-ink inx-edge-ink-right" />
+        <div className="inx-art-wordmark">INX</div>
+        <div className="inx-art-scratches" />
+        <div className="inx-art-crown" />
+        <div className="inx-art-drips" />
+      </div>
+      <div className="inx-lightning" aria-hidden="true"><i /><i /></div>
       <div className="inx-opening-inner">
         <div className="inx-hero-copy">
           <p className="inx-hero-kicker"><span aria-hidden="true" /> INDEPENDENT TATTOO STUDIO / LINCOLN, UK</p>
           <h1 id="inx-headline" className="inx-headline"><span>NOT YOUR</span><span>AVERAGE</span><span className="inx-headline-accent"><b>STUDIO.</b></span></h1>
-          <p className="inx-hero-description">Tattoos. Piercings. Speciality coffee.<br />Different people. Different styles. One INX.</p>
+          <p className="inx-hero-description">Tattoos, piercings, speciality coffee.<br /> <strong>9 resident artists</strong> in Lincoln.</p>
           <div className="inx-actions">
             <a className="inx-button inx-button-yellow" href="#book">BOOK NOW</a>
             <a className="inx-button inx-button-outline" href="#artists">MEET THE ARTISTS</a>
           </div>
-          <a className="inx-scroll-note" href="#machine"><span aria-hidden="true" /> GET UNDER THE SKIN</a>
         </div>
         <div className="inx-collage" aria-label="Selected INX tattoo work">
-          <div className="inx-collage-grid" aria-hidden="true" />
-          <div className="inx-collage-type" aria-hidden="true">INX</div>
+          <div className="inx-collage-scribble" aria-hidden="true" />
           {artwork.map((photo, index) => {
             return (
               <figure key={photo.key} className={`inx-photo inx-photo-${photo.key}`}>
                 <div className="inx-photo-media">
                   <Image src={`/images/inx/${photo.file}`} alt={photo.alt} fill sizes={photo.size} loading={index === 0 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : 'auto'} />
                 </div>
-                <figcaption aria-hidden="true">INX / {String(index + 1).padStart(2, '0')}</figcaption>
               </figure>
             );
           })}
@@ -43,7 +50,7 @@ export default function InxHero() {
         </div>
       </div>
       <div className="inx-hero-footer">
-        <span>NOT YOUR AVERAGE TEAM.</span><span>INK / METAL / COFFEE</span><a href="#machine">THE CRAFT — II</a>
+        <span>NOT YOUR AVERAGE TEAM.</span><a href="#machine">GET UNDER THE SKIN</a>
       </div>
     </section>
   );
