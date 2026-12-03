@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -33,21 +34,31 @@ export default function Hero() {
       if (reduced) return;
       const updateFrame = () => {
         const p = motion.current.progress;
+        if (section.current) section.current.style.setProperty("--machine-art-opacity", String(1 - smooth(p, .20, .56)));
         if (p >= .12) { motion.current.pointerX = 0; motion.current.pointerY = 0; motion.current.hoverBounds = null; }
         const pin = section.current?.querySelector('.hero-pin');
         if (pin) {
-          // The room arrives as a physical camera move, not a graphic wipe.
-          const roomIn = smooth(p, .57, .77);
-          const roomOut = 1 - smooth(p, .82, .91);
+          // The assembled machine opens into two overlapping editorial spreads.
+          const roomIn = smooth(p, .56, .72);
+          const roomOut = 1 - smooth(p, .82, .93);
+          const benchIn = smooth(p, .82, .94);
           if (studioReveal.current) {
             studioReveal.current.style.opacity = String(roomIn * roomOut);
-            studioReveal.current.style.transform = `translate3d(${(1 - roomIn) * -12}%, 0, 0) scale(${1.08 - roomIn * .08})`;
+            studioReveal.current.style.transform = `translate3d(${(1 - roomIn) * -5}%, 0, 0) scale(${1.035 - roomIn * .035})`;
+            const visible = p >= .74 && p < .86;
+            studioReveal.current.inert = !visible;
+            studioReveal.current.setAttribute('aria-hidden', String(!visible));
+            studioReveal.current.style.pointerEvents = visible ? 'auto' : 'none';
           }
           if (workbenchReveal.current) {
-            workbenchReveal.current.style.opacity = String(smooth(p, .84, .95));
+            workbenchReveal.current.style.opacity = String(benchIn);
+            const visible = p >= .92;
+            workbenchReveal.current.inert = !visible;
+            workbenchReveal.current.setAttribute('aria-hidden', String(!visible));
+            workbenchReveal.current.style.pointerEvents = visible ? 'auto' : 'none';
           }
           if (machineStage.current) {
-            machineStage.current.style.opacity = String(1 - smooth(p, .65, .81));
+            machineStage.current.style.opacity = String(1 - smooth(p, .64, .79));
           }
         }
         motion.current.invalidate?.();
@@ -67,9 +78,10 @@ export default function Hero() {
         .to('.hero-copy', { opacity: 0, duration: .07 }, .56)
         .fromTo('.unlock-note', { opacity: 0 }, { opacity: 1, duration: .06 }, .19)
         .to('.unlock-note', { opacity: 0, duration: .09 }, .28)
-        .fromTo('.studio-title', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .09 }, .68)
-        .to('.studio-title', { opacity: 0, duration: .06 }, .82)
-        .fromTo('.bench-title', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .08 }, .90);
+        .fromTo('.inx-craft-art', { yPercent: 6, rotation: 2 }, { yPercent: 0, rotation: 0, duration: .19 }, .57)
+        .fromTo('.inx-craft-copy', { y: 24 }, { y: 0, duration: .13 }, .59)
+        .fromTo('.inx-expression-art', { xPercent: 8 }, { xPercent: 0, duration: .16 }, .82)
+        .fromTo('.inx-expression-copy', { y: 20 }, { y: 0, duration: .14 }, .84);
       let active = true;
       const refresh = () => { if (active) ScrollTrigger.refresh(); };
       document.fonts.ready.then(refresh);
@@ -98,8 +110,36 @@ export default function Hero() {
     }} onPointerLeave={() => { motion.current.pointerX = 0; motion.current.pointerY = 0; motion.current.invalidate?.(); }}>
       <div className="hero-atmosphere" aria-hidden="true" />
       <div className="machine-orbits" aria-hidden="true"><i /><i /><i /></div>
-      <div ref={studioReveal} className="studio-reveal" aria-hidden="true"><div className="studio-title"><span className="mono">INX / THE CRAFT</span><strong>Not a<br />machine job.</strong><p>An instrument. An artist.<br />A mark of your own.</p></div></div>
-      <div ref={workbenchReveal} className="workbench-reveal" aria-hidden="true"><div className="bench-title"><span className="mono">01 / THE WORK BEGINS BEFORE THE NEEDLE</span><strong>Precision.<br /><em>Then expression.</em></strong></div></div>
+      <div className="inx-machine-art" aria-hidden="true"><span className="inx-machine-frame" /><span className="inx-machine-ghost">INK</span><span className="inx-machine-label">BUILT TO MAKE A MARK.</span></div>
+      <div ref={studioReveal} className="studio-reveal inx-craft-reveal" aria-hidden="true" inert>
+        <div className="inx-craft-art">
+          <span className="inx-craft-type" aria-hidden="true">HAND<br />MADE.</span>
+          <figure className="inx-craft-photo inx-craft-photo-main"><Image src="/images/inx/neck-floral.webp" alt="Large-scale floral tattoo work" fill sizes="(max-width: 767px) 72vw, 41vw" /></figure>
+          <figure className="inx-craft-photo inx-craft-photo-detail"><Image src="/images/inx/winged-spider.webp" alt="Detailed illustrative winged spider tattoo" fill sizes="(max-width: 767px) 38vw, 21vw" /></figure>
+          <span className="inx-craft-stamp">REAL HANDS.<br />REAL INK.</span>
+        </div>
+        <div className="inx-craft-copy">
+          <p className="inx-scene-kicker">THE PEOPLE BEHIND THE NEEDLE</p>
+          <h2>NOT A<br /><span>MACHINE JOB.</span></h2>
+          <p>An instrument. An artist. A mark of your own.</p>
+          <p className="inx-scene-detail">The machine is a tool. The person holding it brings the idea to life. Find the artist whose work feels like you.</p>
+          <a className="inx-scene-link" href="#artists">MEET THE ARTISTS</a>
+        </div>
+      </div>
+      <div ref={workbenchReveal} className="workbench-reveal inx-expression-reveal" aria-hidden="true" inert>
+        <div className="inx-expression-copy">
+          <p className="inx-scene-kicker">FROM FIRST LINE TO LASTING MARK</p>
+          <h2>PRECISION.<br /><em>Then<br />expression.</em></h2>
+          <p>Fine lines, bold forms, and everything in between. There is no single way to wear your story.</p>
+          <a className="inx-scene-link" href="#work">EXPLORE THE WORK</a>
+        </div>
+        <div className="inx-expression-art">
+          <figure className="inx-expression-photo inx-expression-photo-main"><Image src="/images/inx/shoulder-floral.webp" alt="Fine-line floral shoulder tattoo" fill sizes="(max-width: 767px) 55vw, 32vw" /></figure>
+          <figure className="inx-expression-photo inx-expression-photo-top"><Image src="/images/inx/palm.webp" alt="Illustrative palm tattoo" fill sizes="(max-width: 767px) 30vw, 19vw" /></figure>
+          <figure className="inx-expression-photo inx-expression-photo-bottom"><Image src="/images/inx/elbow-floral.webp" alt="Botanical and wishbone tattoo" fill sizes="(max-width: 767px) 34vw, 21vw" /></figure>
+          <span className="inx-expression-label">YOUR SKIN.<br />YOUR RULES.</span>
+        </div>
+      </div>
       <div className="hero-copy">
         <p className="hero-kicker"><span /> The instrument is only the beginning.</p>
         <h2 className="hero-title"><span className="hero-word hero-word-give">Make</span>{' '}<span className="hero-word hero-word-it">it</span><br /><span className="hero-word hero-word-a">your</span>{' '}<span className="hero-word hero-word-place">own<span className="period">.</span></span></h2>

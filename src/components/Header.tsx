@@ -121,7 +121,7 @@ export default function Header() {
           </nav>
 
           <a className="nav-book nav-book-desktop" href="#book" aria-label="Start a tattoo enquiry" aria-current={active === 'book' ? 'location' : undefined}>
-            <span>Book</span><span className="nav-book-mark" aria-hidden="true" />
+            <span className="inx-book-cover"><small>INX / APPOINTMENTS</small><strong>BOOK</strong></span><span className="inx-book-pages" aria-hidden="true" />
           </a>
           <button
             ref={toggle}
