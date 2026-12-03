@@ -639,3 +639,6 @@ h1 { margin-left: -8px; font-size: clamp(96px, 11.2vw, 184px); line-height: .87;
 @media (prefers-reduced-motion: reduce) {
   .studio-line-inner, .studio-intro-copy p, .studio-film-image, .studio-film-detail, .studio-film-words { transform: none !important; opacity: 1 !important; }
 }
+
+/* Disable smooth scrolling and browser anchoring only while restoring a reload. */
+html[data-inx-restoring]{scroll-behavior:auto!important;overflow-anchor:none}

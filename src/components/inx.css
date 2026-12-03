@@ -704,3 +704,6 @@
 /* Artist-specific portrait framing; preserve the original photographs. */
 .inx-portrait-miki img{object-position:50% 20%}
 .inx-portrait-zoey img{object-position:50% 12%}
+
+/* Todd's supplied portrait: retain the head and shoulders in the existing frame. */
+.inx-portrait-todd img{object-position:50% 28%}
