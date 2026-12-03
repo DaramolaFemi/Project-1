@@ -1,7 +1,6 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -76,7 +75,7 @@ export default function Hero() {
     }, section);
     return () => media.revert();
   }, []);
-  return <section ref={section} className="hero-sequence cinematic-hero" aria-label="An instrument made for permanence" id="top" data-progress="0">
+  return <section ref={section} className="hero-sequence cinematic-hero" aria-label="An instrument made for permanence" id="machine" data-progress="0">
     <div className="hero-pin" onPointerMove={event => {
       motion.current.pointerX = event.clientX / window.innerWidth * 2 - 1;
       motion.current.pointerY = event.clientY / window.innerHeight * 2 - 1;
@@ -84,18 +83,18 @@ export default function Hero() {
     }} onPointerLeave={() => { motion.current.pointerX = 0; motion.current.pointerY = 0; motion.current.invalidate?.(); }}>
       <div className="hero-atmosphere" aria-hidden="true" />
       <div className="machine-orbits" aria-hidden="true"><i /><i /><i /></div>
-      <div ref={studioReveal} className="studio-reveal" aria-hidden="true"><Image src="/images/studio.webp" alt="" fill sizes="100vw" preload /><div className="studio-title"><span className="mono">NOCTURNE / IN THE ROOM</span><strong>There is<br />time here.</strong><p>One chair. One idea.<br />The care it asks for.</p></div></div>
-      <div ref={workbenchReveal} className="workbench-reveal" aria-hidden="true"><Image src="/images/hero-workbench.webp" alt="" fill sizes="100vw" /><div className="bench-title"><span className="mono">01 / THE WORK BEGINS BEFORE THE NEEDLE</span><strong>Not rush.<br /><em>Attention.</em></strong></div></div>
-      <div className="hero-edition mono" aria-hidden="true">A tattoo house for personal work <span>Appointments by conversation</span></div>
+      <div ref={studioReveal} className="studio-reveal" aria-hidden="true"><div className="studio-title"><span className="mono">INX / THE CRAFT</span><strong>Not a<br />machine job.</strong><p>An instrument. An artist.<br />A mark of your own.</p></div></div>
+      <div ref={workbenchReveal} className="workbench-reveal" aria-hidden="true"><div className="bench-title"><span className="mono">01 / THE WORK BEGINS BEFORE THE NEEDLE</span><strong>Precision.<br /><em>Then expression.</em></strong></div></div>
+      <div className="hero-edition mono" aria-hidden="true">INX / CHAPTER II <span>THE ART OF MAKING A MARK</span></div>
       <div className="hero-copy">
-        <p className="hero-kicker"><span /> Bring us the thought you keep returning to.</p>
-        <h1 className="hero-title"><span className="hero-word hero-word-give">Give</span>{' '}<span className="hero-word hero-word-it">it</span><br /><span className="hero-word hero-word-a">a</span>{' '}<span className="hero-word hero-word-place">place<span className="period">.</span></span></h1>
-        <p className="hero-description">Personal tattoos, made with you.<br className="desktop-break" /> From first thought to final line.</p>
-        <div className="hero-actions"><a className="button button-bone" href="#book">Tell us the idea</a><a className="text-link" href="#work">See the work</a></div>
+        <p className="hero-kicker"><span /> The instrument is only the beginning.</p>
+        <h2 className="hero-title"><span className="hero-word hero-word-give">Make</span>{' '}<span className="hero-word hero-word-it">it</span><br /><span className="hero-word hero-word-a">your</span>{' '}<span className="hero-word hero-word-place">own<span className="period">.</span></span></h2>
+        <p className="hero-description">From a first idea to a lasting mark.<br className="desktop-break" /> Made by real artists in Lincoln.</p>
+        <div className="hero-actions"><a className="button button-bone" href="#artists">Find your artist</a><a className="text-link" href="#work">See the work</a></div>
       </div>
-      <div ref={machineStage} className="machine-stage" role="img" aria-label="An original tattoo machine unlocks, its parts open around the camera, and the studio comes into view."><MachineScene key={sceneKey} motion={motion} registerInvalidate={registerInvalidate} /></div>
+      <div ref={machineStage} className="machine-stage" role="img" aria-label="An original tattoo machine unlocks, its parts open around the camera, revealing the next chapter."><MachineScene key={sceneKey} motion={motion} registerInvalidate={registerInvalidate} /></div>
       <span className="unlock-note mono" aria-hidden="true">01 / cartridge</span>
-      <div className="hero-bottom mono"><a href="#studio">Come inside <span className="scroll-line" /></a><p>Made for the person.<br />Not the trend.</p><span>By appointment</span></div>
+      <div className="hero-bottom mono"><a href="#studio">Come inside <span className="scroll-line" /></a><p>Made for the person.<br />Not the trend.</p><span>Walk-ins welcome</span></div>
     </div>
   </section>;
 }
