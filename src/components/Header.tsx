@@ -1,13 +1,14 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import './header.css';
 
 const destinations = [
-  { id: 'studio', label: 'Studio' },
   { id: 'artists', label: 'Artists' },
-  { id: 'work', label: 'Work' },
-  { id: 'visit', label: 'Visit' },
+  { id: 'work', label: 'Tattoos' },
+  { id: 'piercing', label: 'Piercing' },
+  { id: 'coffee', label: 'Coffee' },
 ] as const;
 
 export default function Header() {
@@ -93,16 +94,16 @@ export default function Header() {
   return (
     <>
       <a className="skip-link" href="#studio">Skip introduction</a>
-      <header className={`site-header${scrolled ? ' is-scrolled' : ''}${open ? ' is-menu-open' : ''}`}>
+      <header className={`site-header inx-header${scrolled ? ' is-scrolled' : ''}${open ? ' is-menu-open' : ''}`}>
         <div className="header-frame">
-          <a ref={brand} className="wordmark" href="#top" aria-label="Nocturne Tattoo House, return to top" onClick={closeMenu}>
-            NOCTURNE<span>TATTOO HOUSE</span>
+          <a ref={brand} className="wordmark" href="#top" aria-label="INX Tattoo Studio, return to top" onClick={closeMenu}>
+            <Image className="inx-logo" src="/inx-logo.svg" width={156} height={72} alt="INX" priority unoptimized /><span className="inx-logo-caption">TATTOO STUDIO<br />LINCOLN, UK</span>
           </a>
 
           <nav ref={navigation} id="main-navigation" aria-label="Main navigation" className={open ? 'navigation is-open' : 'navigation'}>
             <div className="nav-mobile-intro mono" aria-hidden="true">
-              <span>THE HOUSE DIRECTORY</span>
-              <span>EST. IN INK</span>
+              <span>THE INX DIRECTORY</span>
+              <span>NOT YOUR AVERAGE TEAM</span>
             </div>
             <div className="nav-links">
               {destinations.map(({ id, label }) => (
@@ -112,15 +113,15 @@ export default function Header() {
               ))}
             </div>
             <a className="nav-book nav-book-mobile" href="#book" aria-label="Start a tattoo enquiry" onClick={closeMenu}>
-              <span>Enquire</span><span className="nav-book-mark" aria-hidden="true" />
+              <span>Book</span><span className="nav-book-mark" aria-hidden="true" />
             </a>
             <div className="nav-mobile-foot mono" aria-hidden="true">
-              <span>PERSONAL WORK, MADE WITH YOU.</span><span>BY APPOINTMENT</span>
+              <span>TATTOOS / PIERCINGS / COFFEE</span><span>WALK-INS WELCOME</span>
             </div>
           </nav>
 
           <a className="nav-book nav-book-desktop" href="#book" aria-label="Start a tattoo enquiry" aria-current={active === 'book' ? 'location' : undefined}>
-            <span>Enquire</span><span className="nav-book-mark" aria-hidden="true" />
+            <span>Book</span><span className="nav-book-mark" aria-hidden="true" />
           </a>
           <button
             ref={toggle}
