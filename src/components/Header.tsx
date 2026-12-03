@@ -123,6 +123,10 @@ export default function Header({ homeHref = "", skipTarget = "#studio" }: { home
           <a className="nav-book nav-book-desktop" href={`${homeHref}#book`} aria-label="Start a tattoo enquiry" aria-current={active === 'book' ? 'location' : undefined}>
             <span className="inx-book-cover"><small>INX / APPOINTMENTS</small><strong>BOOK</strong></span><span className="inx-book-pages" aria-hidden="true" />
           </a>
+          <div className="inx-mobile-quick-links" inert={open}>
+            <a href={`${homeHref}#work`} aria-current={active === 'work' ? 'location' : undefined}>Tattoos</a>
+            <a href={`${homeHref}#piercing`} aria-current={active === 'piercing' ? 'location' : undefined}>Piercing</a>
+          </div>
           <button
             ref={toggle}
             type="button"
@@ -132,7 +136,6 @@ export default function Header({ homeHref = "", skipTarget = "#studio" }: { home
             aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
             onClick={() => setOpen(value => !value)}
           >
-            <span className="menu-toggle-copy mono" aria-hidden="true">{open ? 'CLOSE' : 'MENU'}</span>
             <span className="menu-mark" aria-hidden="true"><i /><i /></span>
           </button>
         </div>

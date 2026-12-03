@@ -37,13 +37,13 @@ export default function InxArtistCarousel() {
     setIndex(nearest);
   }
   return (
-    <div className="inx-artist-mobile" aria-labelledby="inx-mobile-artists-title">
+    <div className="inx-artist-carousel">
       <div className="inx-artist-heading">
         <p className="inx-studio-eyebrow">MEET THE ARTISTS</p>
-        <h2 id="inx-mobile-artists-title">DIFFERENT HANDS.<br /><em>Different marks.</em></h2>
+        <h2 id="inx-artists-title">DIFFERENT HANDS.<br /><em>Different marks.</em></h2>
         <p>Find the person whose work speaks to you. Explore their styles and get to know the artist before you book.</p>
       </div>
-      <div className="inx-flash-track" ref={track} onScroll={onScroll} role="region" aria-label="Artist profiles, swipe to explore" tabIndex={0}>
+      <div className="inx-flash-track" ref={track} onScroll={onScroll} role="region" aria-label="Artist profiles, scroll or use next and previous to explore" tabIndex={0}>
         {artists.map((artist) => (
           <article key={artist.handle} className="inx-flash-card" style={{ backgroundColor: artist.accent, color: artist.ink }}>
             <div className="inx-flash-art" aria-hidden="true">
@@ -62,7 +62,7 @@ export default function InxArtistCarousel() {
         ))}
       </div>
       <div className="inx-flash-controls">
-        <p aria-live="polite">{artists[index].name}<span>SWIPE TO EXPLORE</span></p>
+        <p aria-live="polite">{artists[index].name}<span className="inx-flash-mobile-hint">SWIPE TO EXPLORE</span><span className="inx-flash-desktop-hint">SCROLL TO EXPLORE</span></p>
         <div className="inx-flash-navigation">
           <button type="button" disabled={index === 0} onClick={() => move(-1)} aria-label="Previous artist">PREV</button>
           <button type="button" disabled={index === artists.length - 1} onClick={() => move(1)} aria-label="Next artist">NEXT</button>

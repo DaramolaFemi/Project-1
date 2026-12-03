@@ -44,11 +44,7 @@ export default function Home() {
             <p className="inx-studio-footnote">TATTOOS / PIERCINGS / SPECIALITY COFFEE</p>
           </div>
         </section>
-        <section id="artists" className="inx-interim inx-interim-dark inx-artist-intro">
-          <div className="inx-interim-inner inx-artist-desktop">
-            <h2>Different hands.<br />Different marks.</h2>
-            <div><p>Explore the artists and find the person whose work speaks to you.</p><div className="inx-links">{artists.map(([name, handle]) => <a key={handle} href={`https://www.instagram.com/${handle}/`} target="_blank" rel="noreferrer">{name}</a>)}</div></div>
-          </div>
+        <section id="artists" className="inx-artist-intro" aria-labelledby="inx-artists-title">
           <InxArtistCarousel />
         </section>
         <section id="work" className="inx-interim">
