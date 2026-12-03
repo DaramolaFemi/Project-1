@@ -25,7 +25,7 @@
 .inx-collage-grid{position:absolute;inset:7% -5% 5% 2%;background:repeating-linear-gradient(90deg,transparent 0 59px,rgba(244,241,233,.1) 59px 60px),repeating-linear-gradient(0deg,transparent 0 59px,rgba(244,241,233,.1) 59px 60px);transform:rotate(-5deg);z-index:-2}
 .inx-collage-grid:after{content:'';position:absolute;inset:5% 4% 9% 10%;border:2px solid var(--inx-yellow);transform:rotate(9deg);opacity:.65}
 .inx-collage-type{position:absolute;left:4%;top:5%;font:900 clamp(180px,31vw,540px)/.88 var(--inx-display);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px rgba(244,241,233,.25);transform:rotate(-10deg);z-index:-1;pointer-events:none}
-.inx-photo{--turn:0deg;position:absolute;background:var(--inx-paper);padding:5px 5px 18px;border:1px solid #fff9e7;box-shadow:5px 7px 0 rgba(0,0,0,.8);transform:rotate(var(--turn));overflow:hidden;transition:transform .34s cubic-bezier(.2,.7,.2,1),z-index 0s;will-change:transform;animation:inx-photo-enter .7s cubic-bezier(.15,.7,.25,1) both}
+.inx-photo{--turn:0deg;position:absolute;background:var(--inx-paper);padding:5px 5px 18px;border:1px solid #fff9e7;box-shadow:5px 7px 0 rgba(0,0,0,.8);transform:rotate(var(--turn));overflow:hidden;transition:transform .34s cubic-bezier(.2,.7,.2,1),z-index 0s;will-change:transform;animation:inx-photo-enter .7s cubic-bezier(.15,.7,.25,1) backwards}
 .inx-photo-media{position:relative;width:100%;height:100%;overflow:hidden;background:linear-gradient(135deg,#38352d,#161616)}
 .inx-photo-media img{object-fit:cover;object-position:center;transition:transform .5s ease}
 .inx-photo figcaption{position:absolute;bottom:2px;left:6px;font:400 8px/1.3 var(--mono);color:#151515;letter-spacing:.06em}
@@ -65,7 +65,7 @@
 #machine.cinematic-hero{background:#0b0b0b;--copper:#ffd500;--muted:#c9c5b9}
 #machine.cinematic-hero .hero-pin{background:#0b0b0b}
 #machine.cinematic-hero .hero-atmosphere{background:radial-gradient(ellipse at 75% 40%,#333029 0%,transparent 60%),#0b0b0b}
-#machine.cinematic-hero .hero-title{font-family:var(--serif);font-weight:400}
+#machine.cinematic-hero .hero-title{font-family:var(--serif);font-weight:400;font-size:clamp(80px,9.7vw,160px)}
 #machine.cinematic-hero .studio-reveal{background:radial-gradient(ellipse at 75% 20%,#51492e,transparent 65%),#111}
 #machine.cinematic-hero .workbench-reveal{background:linear-gradient(115deg,#151515 15%,#3b3520 100%)}
 #machine.cinematic-hero .hero-kicker,#machine.cinematic-hero .hero-edition,#machine.cinematic-hero .hero-bottom{color:#e0dccf}
@@ -89,3 +89,5 @@
 .inx-opening{padding:100px 22px 0;min-height:0}.inx-opening-inner{display:flex;flex-direction:column;align-items:stretch;gap:14px}.inx-hero-copy{padding:8px 0 8px}.inx-hero-kicker{font-size:9px;margin-bottom:23px}.inx-headline{font-size:clamp(49px,13.5vw,100px);letter-spacing:-.045em;line-height:.9}.inx-headline .inx-headline-accent{margin-top:5px}.inx-hero-description{font-size:14px;line-height:1.5;margin-top:24px}.inx-actions{margin-top:19px;gap:10px}.inx-button{min-height:47px;padding:10px 15px;font-size:14px}.inx-scroll-note{display:none}.inx-collage{height:clamp(310px,90vw,530px);margin:10px 10px 15px 0}.inx-photo{padding:3px 3px 14px;box-shadow:3px 4px 0 rgba(0,0,0,.8)}.inx-photo figcaption{font-size:7px}.inx-photo-main{left:13%;top:13%;width:51%;height:78%}.inx-photo-bird{left:56%;top:0%;width:32%;height:53%}.inx-photo-flower{left:75%;top:23%;width:29%;height:56%}.inx-photo-tarot{left:0;top:61%;width:27%;height:39%}.inx-photo-butterfly{left:59%;top:71%;width:42%;height:29%}.inx-walkin{font-size:clamp(14px,4vw,23px);min-width:clamp(77px,23vw,120px);left:-2%;padding:9px}.inx-location{font-size:clamp(13px,3.5vw,20px);padding:8px 10px;left:58%;top:58%}.inx-about-sticker{font-size:14px;right:-3%;bottom:-5%;padding:8px 10px}.inx-hero-footer{min-height:48px;margin-top:20px;font-size:8px;gap:8px}.inx-hero-footer>span:nth-child(2){display:none}.inx-interim-inner{grid-template-columns:1fr;gap:16px}.inx-footer{flex-wrap:wrap}}
 @media(max-width:360px){.inx-opening{padding-inline:16px}.inx-headline{font-size:13.2vw}.inx-button{font-size:12px;padding:10px 13px}.inx-hero-kicker{font-size:8px}.inx-collage{height:290px}.inx-hero-description{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.inx-photo{animation:none;transition:none}.inx-button,.inx-photo-media img,.inx-about-sticker{transition:none}}
+
+@media(max-width:767px){#machine.cinematic-hero .hero-title{font-size:clamp(62px,15.6vw,105px)}}

@@ -3,6 +3,7 @@ import '@fontsource/bodoni-moda/latin-400.css';
 import '@fontsource/bodoni-moda/latin-400-italic.css';
 import '@fontsource/dm-sans/latin-400.css';
 import '@fontsource/dm-sans/latin-500.css';
+import '@fontsource/dm-sans/latin-900.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import './globals.css';
 
