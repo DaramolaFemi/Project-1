@@ -11,7 +11,7 @@ const destinations = [
   { id: 'coffee', label: 'Coffee' },
 ] as const;
 
-export default function Header({ homeHref = "", skipTarget = "#studio" }: { homeHref?: string; skipTarget?: string } = {}) {
+export default function Header({ homeHref = "", skipTarget = "#studio", currentPage }: { homeHref?: string; skipTarget?: string; currentPage?: "careers" } = {}) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState('');
@@ -111,6 +111,7 @@ export default function Header({ homeHref = "", skipTarget = "#studio" }: { home
                   <span className="nav-name">{label}</span>
                 </a>
               ))}
+              <a className="nav-link" href="/careers" aria-current={currentPage === "careers" ? "page" : undefined} onClick={closeMenu}><span className="nav-name">Careers</span></a>
             </div>
             <a className="nav-book nav-book-mobile" href={`${homeHref}#book`} aria-label="Start a tattoo enquiry" onClick={closeMenu}>
               <span>Book</span><span className="nav-book-mark" aria-hidden="true" />

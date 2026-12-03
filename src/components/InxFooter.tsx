@@ -23,6 +23,7 @@ export default function InxFooter({ homeHref = "" }: { homeHref?: string } = {})
             <a href={`${homeHref}#work`}>Tattoo work</a>
             <a href={`${homeHref}#piercing`}>Piercings</a>
             <a href={`${homeHref}#coffee`}>INX Coffee Co.</a>
+            <Link href="/careers">Join the team</Link>
           </nav>
           <nav aria-label="Stories and socials">
             <h3>Off the skin</h3>

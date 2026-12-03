@@ -1,0 +1,57 @@
+/* Careers — a recruitment poster brought into the INX editorial system. */
+.inx-careers{background:#0b0b0b;color:#f4f1e9;overflow:hidden}
+.inx-careers a:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+.inx-careers-hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(22px,5vw,90px);padding:clamp(116px,12vw,180px) var(--gutter) clamp(32px,5vw,75px)}
+.inx-careers-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:url('/images/inx/skull-flash.svg') right 3% center/auto 105% no-repeat;opacity:.12;pointer-events:none}
+.inx-careers-copy{min-width:0}
+.inx-careers-back{display:inline-block;font:400 10px/1.3 var(--mono);letter-spacing:.06em;color:#ffd500;border-bottom:1px solid currentColor;padding-bottom:3px;margin-bottom:22px}
+.inx-careers-kicker{font:400 10px/1.4 var(--mono);letter-spacing:.07em;margin:0 0 15px;color:#ffd500}
+.inx-careers h1,.inx-careers-contact h2{font:900 clamp(65px,9vw,150px)/.86 Impact,Haettenschweiler,'Arial Narrow',sans-serif;letter-spacing:-.045em;margin:0 0 24px;transform:rotate(-2deg);transform-origin:left center}
+.inx-careers h1 span{display:inline-block;background:#ffd500;color:#111;padding:.04em .12em .07em;transform:skewX(-5deg)}
+.inx-careers-copy .inx-careers-lead{font:900 clamp(19px,2.1vw,32px)/1.15 var(--sans);margin:0 0 13px}
+.inx-careers-copy>p:not(.inx-careers-kicker):not(.inx-careers-lead),.inx-careers-contact p:not(.inx-careers-kicker){font:400 clamp(14px,1.2vw,18px)/1.6 var(--sans);max-width:32rem;margin:0 0 18px;color:#dedbd1}
+.inx-careers-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:11px 18px;background:#ffd500;color:#111;border:2px solid #ffd500;font:900 13px/1.2 var(--sans);letter-spacing:.03em;transform:skewX(-7deg);transition:transform .2s,background .2s}
+.inx-careers-button:hover{transform:skewX(-7deg) translate(-2px,-2px);background:#f4f1e9}
+.inx-careers-art{position:relative;isolation:isolate;height:clamp(320px,38vw,540px);margin:10px 10px 12px}
+.inx-careers-poster{position:absolute;inset:2% 23% 12% 2%;padding:clamp(17px,3vw,45px);display:flex;flex-direction:column;justify-content:space-between;background:#111;color:#f4f1e9;border:2px solid #f4f1e9;transform:rotate(-6deg);box-shadow:6px 6px 0 #ffd500}
+.inx-careers-poster img{width:58%;height:auto}
+.inx-careers-poster>span{font:900 clamp(30px,4.3vw,70px)/.87 Impact,Haettenschweiler,'Arial Narrow',sans-serif;letter-spacing:-.03em}
+.inx-careers-poster small{font:400 9px/1 var(--mono);color:#ffd500}
+.inx-careers-photo{position:absolute;right:0;bottom:1%;width:48%;height:68%;margin:0;border:3px solid #f4f1e9;box-shadow:4px 5px 0 #111;transform:rotate(8deg);overflow:hidden;background:#222}
+.inx-careers-photo img{object-fit:cover;object-position:50% 42%}
+.inx-careers-stamp{position:absolute;right:4%;top:1%;padding:13px 18px;display:grid;place-content:center;text-align:center;aspect-ratio:1.2;background:#ffd500;color:#111;border:2px solid #111;border-radius:48% 50% 49% 52%;font:900 clamp(18px,2.8vw,40px)/.87 Impact,Haettenschweiler,sans-serif;transform:rotate(11deg)}
+.inx-careers-roles{background:#f4f1e9;color:#111;padding:clamp(32px,5vw,75px) var(--gutter);scroll-margin-top:85px}
+.inx-careers-roles-head{display:grid;grid-template-columns:1fr minmax(0,.65fr);align-items:end;gap:30px;margin-bottom:25px}
+.inx-careers-roles .inx-careers-kicker{color:#111}
+.inx-careers-roles h2{font:900 clamp(40px,6.2vw,98px)/.9 Impact,Haettenschweiler,'Arial Narrow',sans-serif;letter-spacing:-.035em;margin:0}
+.inx-careers-roles h2 em{font:400 italic .9em/1 var(--serif)}
+.inx-careers-roles-head>p,.inx-careers-role p,.inx-careers-room p{font:400 clamp(13px,1.15vw,17px)/1.55 var(--sans);margin:0}
+.inx-careers-list{border-top:2px solid #111}
+.inx-careers-role{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) auto;gap:clamp(14px,3vw,50px);align-items:center;padding:clamp(19px,2.8vw,35px) 0;border-bottom:1px solid #111}
+.inx-careers-role h3,.inx-careers-room h3{font:900 clamp(24px,3.1vw,50px)/.95 Impact,Haettenschweiler,'Arial Narrow',sans-serif;text-transform:uppercase;margin:0;letter-spacing:-.025em}
+.inx-careers-role a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #111;padding:9px 16px;font:900 11px/1.2 var(--sans);background:#ffd500;box-shadow:3px 3px 0 #111}
+.inx-careers-role a:hover{background:#111;color:#ffd500}
+.inx-careers-room{margin-top:26px;background:#ffd500;padding:clamp(18px,3vw,38px);display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;border:2px solid #111}
+.inx-careers-room h3{font-size:clamp(26px,3.3vw,50px)}
+.inx-careers-contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,95px);align-items:center;padding:clamp(35px,6vw,90px) var(--gutter)}
+.inx-careers-contact h2{font-size:clamp(43px,6.8vw,110px);margin:0}
+.inx-careers-instagram{display:block;width:fit-content;font:400 11px/1.3 var(--mono);margin-top:15px;color:#ffd500}
+@media(max-width:767px){
+.inx-careers-hero{grid-template-columns:1fr;gap:17px;padding:100px 22px 26px}
+.inx-careers h1{font-size:clamp(57px,17vw,100px);margin-bottom:19px}
+.inx-careers-back{margin-bottom:17px}
+.inx-careers-kicker{font-size:9px;margin-bottom:12px}
+.inx-careers-copy .inx-careers-lead{font-size:20px}
+.inx-careers-art{height:clamp(235px,72vw,340px);margin:8px 12px 10px}
+.inx-careers-poster>span{font-size:clamp(30px,9.5vw,48px)}
+.inx-careers-roles,.inx-careers-contact{padding:30px 22px}
+.inx-careers-roles-head,.inx-careers-contact,.inx-careers-room{grid-template-columns:1fr;gap:13px}
+.inx-careers-role{grid-template-columns:1fr auto;gap:9px 12px;padding:18px 0}
+.inx-careers-role h3{font-size:27px}
+.inx-careers-role p{grid-column:1;grid-row:2}
+.inx-careers-role a{grid-column:2;grid-row:1/span 2;padding:9px 12px}
+.inx-careers-room{margin-top:20px}
+.inx-careers-contact h2{font-size:clamp(43px,12vw,65px)}
+}
+@media(max-width:360px){.inx-careers-hero,.inx-careers-roles,.inx-careers-contact{padding-inline:16px}.inx-careers h1{font-size:16vw}}
+@media(prefers-reduced-motion:reduce){.inx-careers-button{transition:none}}

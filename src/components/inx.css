@@ -685,3 +685,8 @@
 
 /* Desktop: remove only the oversized bottom wordmark and ink spikes. */
 @media(min-width:768px){.inx-opening .inx-art-wordmark,.inx-opening .inx-art-drips{display:none}}
+
+/* Accommodate the additional careers link without altering the mobile quick links. */
+.site-header.inx-header .nav-link[aria-current="page"]{color:#ffd500}
+.site-header.inx-header .nav-link[aria-current="page"]::after{transform:scaleX(1)}
+@media(min-width:768px) and (max-width:1050px){.site-header.inx-header .nav-links{gap:clamp(9px,1.4vw,16px)}}
