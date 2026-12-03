@@ -658,3 +658,24 @@
  .inx-flash-progress{margin-inline:16px}
 }
 @media(prefers-reduced-motion:reduce){.inx-headline-letter,.inx-flash-card{transition:none}}
+
+/* Artist portraits use only the supplied photographs, without generated imagery. */
+.inx-flash-card .inx-flash-art{height:clamp(225px,64vw,285px);flex:none}
+.inx-flash-card .inx-flash-portrait{border:1px solid currentColor;background:#181818;overflow:hidden}
+.inx-flash-portrait img{object-fit:cover;object-position:50% 30%;transition:transform .35s ease}
+.inx-portrait-matt img{object-position:50% 9%}
+.inx-portrait-victoria img{object-position:50% 35%}
+.inx-flash-portrait-tag{position:absolute;left:8px;bottom:9px;color:#111;background:#ffd500;padding:6px 9px 7px;font:900 clamp(18px,5.8vw,29px)/.95 Impact,Haettenschweiler,'Arial Narrow',sans-serif;transform:rotate(-4deg)}
+.inx-portrait-victoria .inx-flash-portrait-tag{background:#ed96b3;color:#17110f}
+.inx-flash-bio{font:400 12px/1.45 var(--sans);margin:0 0 11px}
+.inx-flash-links{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;width:100%;padding-top:4px}
+.inx-flash-links .inx-flash-portfolio,.inx-flash-links .inx-flash-book{min-height:36px;margin:0;padding:7px 9px;border:1px solid currentColor;text-decoration:none;line-height:1.25}
+.inx-flash-links .inx-flash-book{background:#111;color:#f4f1e9;border-color:#111}
+.inx-flash-links a:hover,.inx-flash-links a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(min-width:768px){
+ .inx-flash-card .inx-flash-art{height:clamp(220px,23vw,330px)}
+ .inx-flash-bio{font-size:13px;line-height:1.5}
+ .inx-flash-portrait-tag{font-size:clamp(20px,2.5vw,35px)}
+}
+@media(hover:hover) and (pointer:fine){.inx-flash-card:hover .inx-flash-portrait img{transform:scale(1.035)}}
+@media(prefers-reduced-motion:reduce){.inx-flash-portrait img{transition:none}}

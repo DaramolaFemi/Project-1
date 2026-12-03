@@ -97,7 +97,7 @@ export default function Header({ homeHref = "", skipTarget = "#studio" }: { home
       <header className={`site-header inx-header${scrolled ? ' is-scrolled' : ''}${open ? ' is-menu-open' : ''}`}>
         <div className="header-frame">
           <a ref={brand} className="wordmark" href={`${homeHref}#top`} aria-label="INX Tattoo Studio, return to top" onClick={closeMenu}>
-            <Image className="inx-logo" src="/inx-logo.svg" width={156} height={72} alt="INX" priority unoptimized /><span className="inx-logo-caption">TATTOO STUDIO<br />LINCOLN, UK</span>
+            <Image className="inx-logo" src="/inx-logo-navbar.svg" width={156} height={72} alt="INX" priority unoptimized /><span className="inx-logo-caption">TATTOO STUDIO<br />LINCOLN, UK</span>
           </a>
 
           <nav ref={navigation} id="main-navigation" aria-label="Main navigation" className={open ? 'navigation is-open' : 'navigation'}>

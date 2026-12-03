@@ -10,7 +10,7 @@ import InxArtistCarousel from '@/components/InxArtistCarousel';
 // and studio photographs until each new section is designed.
 const artists = [
   ['Matt Egan', 'mattegantattoo', 'https://www.getink.app/artists/mattegantattoo'],
-  ['Victoria Egan', 'victoriaegantattoo', ''],
+  ['Victoria Egan', 'victoriaegantattoo', 'https://ig.me/m/victoriaegantattoo'],
   ['Naomi Pigott', 'naomi.inx_', 'https://www.getink.app/artists/naomi.inx'],
   ['Luke Washington', 'washingtonink', ''],
   ['Lily May / Bugz', 'bugz_tattoo', ''],

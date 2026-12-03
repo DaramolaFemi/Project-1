@@ -27,7 +27,7 @@ export default function InxHero() {
         <div className="inx-hero-copy">
           <span className="inx-copy-crown" aria-hidden="true" />
           <p className="inx-hero-kicker"><span aria-hidden="true" /> INDEPENDENT TATTOO STUDIO / LINCOLN, UK</p>
-          <h1 id="inx-headline" className="inx-headline"><span>NOT YOUR</span><span><span className="inx-headline-letter">A</span>VERAGE</span><span className="inx-headline-accent"><b>STUDIO.</b></span></h1>
+          <h1 id="inx-headline" className="inx-headline"><span>NOT YOUR</span><span>AVERAGE</span><span className="inx-headline-accent"><b>STUDIO.</b></span></h1>
           <p className="inx-hero-description">Tattoos, piercings, speciality coffee.<br /> <strong>9 resident artists in Lincoln.</strong></p>
           <div className="inx-actions inx-actions-desktop">
             <a className="inx-button inx-button-yellow" href="#book">BOOK NOW</a>
