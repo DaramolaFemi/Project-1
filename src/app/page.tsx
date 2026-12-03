@@ -4,6 +4,7 @@ import Header from '@/components/Header';
 import InxHero from '@/components/InxHero';
 import Hero from '@/components/Hero';
 import InxArtistCarousel from '@/components/InxArtistCarousel';
+import InxReviews from '@/components/InxReviews';
 
 // The previous Nocturne lower sections remain in the repository. For this
 // first INX preview, truthful interim links replace the fictional profiles
@@ -47,6 +48,7 @@ export default function Home() {
         <section id="artists" className="inx-artist-intro" aria-labelledby="inx-artists-title">
           <InxArtistCarousel />
         </section>
+        <InxReviews />
         <section id="work" className="inx-interim">
           <div className="inx-interim-inner"><h2>Made to leave a mark.</h2><div><p>From delicate linework to bold black and grey, explore recent work from the INX team.</p><div className="inx-links"><a href={instagram} target="_blank" rel="noreferrer">Explore the work</a></div></div></div>
         </section>

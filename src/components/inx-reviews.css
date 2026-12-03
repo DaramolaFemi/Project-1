@@ -1,0 +1,63 @@
+/* INX word-of-mouth: a compact review ledger, not a second artist carousel. */
+.inx-reviews{background:#0b0b0b;color:#f4f1e9;border-top:2px solid #ffd500;scroll-margin-top:80px;isolation:isolate}
+.inx-reviews-wrap{max-width:1800px;margin:auto;padding:clamp(32px,4vw,62px) var(--gutter) clamp(25px,3vw,44px)}
+.inx-reviews-heading{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:end;gap:22px 55px;margin-bottom:25px}
+.inx-reviews-kicker{font:400 10px/1.4 var(--mono);letter-spacing:.07em;color:#ffd500;margin:0 0 11px}
+.inx-reviews-heading h2{font:900 clamp(32px,4.1vw,62px)/.96 Impact,Haettenschweiler,'Arial Narrow',var(--sans);letter-spacing:-.025em;margin:0}
+.inx-reviews-heading h2 em{font:400 italic .88em/1.1 var(--serif);letter-spacing:-.035em}
+.inx-reviews-heading>p{font:400 clamp(13px,1.1vw,16px)/1.6 var(--sans);max-width:400px;margin:0;color:#d1cdc1}
+.inx-reviews-layout{display:grid;grid-template-columns:minmax(175px,.75fr) minmax(0,2.25fr);border:1px solid #f4f1e9;gap:0}
+.inx-reviews-rating{display:flex;flex-direction:column;align-items:flex-start;background:#ffd500;color:#111;padding:clamp(16px,2vw,28px);border-right:2px solid #111}
+.inx-reviews-source{font:900 10px/1.3 var(--sans);letter-spacing:.09em;margin-bottom:12px}
+.inx-reviews-score{display:flex;align-items:baseline;gap:5px}
+.inx-reviews-score strong{font:900 clamp(50px,5.2vw,78px)/.9 Impact,Haettenschweiler,'Arial Narrow',sans-serif;letter-spacing:-.02em}
+.inx-reviews-score span{font:500 15px/1 var(--mono)}
+.inx-reviews-stars{font:400 18px/1.2 Arial,sans-serif;letter-spacing:.08em;margin:10px 0 6px}
+.inx-reviews-count{font:500 12px/1.4 var(--sans);margin-bottom:16px}
+.inx-reviews-google,.inx-reviews-book{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 12px;background:#111;color:#f4f1e9;border:1px solid #111;box-shadow:3px 3px 0 #f4f1e9;font:900 10px/1.25 var(--sans);letter-spacing:.035em;transform:skewX(-5deg);transition:transform .2s ease}
+.inx-reviews-google:hover,.inx-reviews-book:hover{transform:skewX(-5deg) translate(-2px,-2px)}
+.inx-reviews-write{font:500 12px/1.4 var(--sans);text-decoration:underline;text-underline-offset:3px;margin-top:11px}
+.inx-reviews-rating small{font:400 8px/1.4 var(--mono);margin-top:12px;color:#333}
+.inx-reviews-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#f4f1e9;color:#111}
+.inx-review-note{position:relative;display:flex;flex-direction:column;padding:clamp(14px,1.7vw,25px);border-right:1px solid #111;min-width:0}
+.inx-review-note:last-child{border-right:0}
+.inx-review-topic{font:900 10px/1.3 var(--mono);letter-spacing:.04em;border-bottom:1px solid #111;padding-bottom:10px}
+.inx-review-note blockquote{margin:9px 0 11px;padding:0}
+.inx-review-quote-mark{display:block;font:900 38px/.85 Georgia,serif;color:#111;height:28px}
+.inx-review-note blockquote p{font:900 clamp(15px,1.45vw,21px)/1.2 var(--sans);letter-spacing:-.025em}
+.inx-review-detail{font:400 12px/1.55 var(--sans);color:#45423c;margin:0 0 14px}
+.inx-review-source{display:inline-block;align-self:flex-start;font:400 8px/1.3 var(--mono);border-bottom:1px solid #111;margin-top:auto;padding-bottom:3px}
+.inx-reviews-booking{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:18px;padding-top:17px;border-top:1px solid #f4f1e940}
+.inx-reviews-booking .inx-reviews-kicker{margin-bottom:5px}
+.inx-reviews-booking h3{font:900 clamp(20px,2vw,29px)/1.1 var(--sans);margin-bottom:5px;letter-spacing:-.035em}
+.inx-reviews-booking p:not(.inx-reviews-kicker){font:400 12px/1.5 var(--sans);color:#d1cdc1;max-width:490px}
+.inx-reviews-book{background:#ffd500;color:#111;border-color:#ffd500;box-shadow:none;flex:none;min-height:44px;padding-inline:17px;font-size:11px}
+.inx-reviews a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media(min-width:768px) and (max-width:1050px){.inx-reviews-layout{grid-template-columns:minmax(155px,.7fr) minmax(0,2.3fr)}.inx-review-note{padding:13px}.inx-reviews-google{font-size:9px;padding-inline:7px}.inx-review-detail{font-size:11px}}
+@media(max-width:767px){
+ .inx-reviews-wrap{padding:30px 22px 25px}
+ .inx-reviews-heading{grid-template-columns:1fr;gap:12px;margin-bottom:19px}
+ .inx-reviews-heading h2{font-size:clamp(35px,9.5vw,51px)}
+ .inx-reviews-heading>p{font-size:13px}
+ .inx-reviews-layout{grid-template-columns:1fr}
+ .inx-reviews-rating{display:grid;grid-template-columns:1fr auto;gap:5px 14px;align-items:center;padding:16px;border-right:0;border-bottom:2px solid #111}
+ .inx-reviews-source{grid-column:1/-1;margin:0}
+ .inx-reviews-score{grid-column:1;grid-row:2}
+ .inx-reviews-score strong{font-size:50px}
+ .inx-reviews-stars{grid-column:1;grid-row:3;margin:0;font-size:16px}
+ .inx-reviews-count{grid-column:1;grid-row:4;margin:0;font-size:11px}
+ .inx-reviews-google{grid-column:2;grid-row:2/span 2;white-space:normal;text-align:center;max-width:135px}
+ .inx-reviews-write{grid-column:2;grid-row:4;margin:0;justify-self:center;font-size:11px}
+ .inx-reviews-rating small{grid-column:1/-1;margin-top:6px}
+ .inx-reviews-notes{grid-template-columns:1fr}
+ .inx-review-note{border-right:0;border-bottom:1px solid #111;padding:15px}
+ .inx-review-note:last-child{border-bottom:0}
+ .inx-review-topic{padding-bottom:7px}
+ .inx-review-note blockquote{display:flex;gap:6px;align-items:baseline;margin:9px 0 7px}
+ .inx-review-note blockquote p{font-size:16px}
+ .inx-review-quote-mark{flex:none;height:auto;font-size:28px}
+ .inx-review-detail{margin-bottom:9px}
+ .inx-reviews-booking{align-items:flex-start;flex-direction:column;gap:12px}
+}
+@media(max-width:360px){.inx-reviews-wrap{padding-inline:16px}.inx-reviews-rating{gap:5px 9px}.inx-reviews-google{font-size:9px;max-width:112px}}
+@media(prefers-reduced-motion:reduce){.inx-reviews-google,.inx-reviews-book{transition:none}}
