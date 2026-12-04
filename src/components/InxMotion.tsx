@@ -17,7 +17,7 @@ const groups = [
   ['.inx-piercing-photo, .inx-piercing-portrait', 'metal', 0],
   ['.inx-coffee-copy > *, .inx-coffee-collection header > *, .inx-coffee-end > *', 'rise', 65],
   ['.inx-coffee-photo', 'coffee', 65],
-  ['#book .inx-interim-inner > *', 'rise', 70],
+  ['#book .inx-booking-copy > *, #book .inx-booking-directory-head, #book .inx-booking-tickets', 'rise', 70],
   ['.inx-footer-intro > *, .inx-footer-directory nav > *, .inx-footer-contact > h3, .inx-footer-locations > *, .inx-footer-contact-icons, .inx-footer-contact > a, .inx-footer-mark > *, .inx-footer-bottom > *', 'write', 55],
 ] as const;
 

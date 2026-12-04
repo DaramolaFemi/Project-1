@@ -9,16 +9,8 @@ import InxGallery from '@/components/InxGallery';
 import InxCoffee from '@/components/InxCoffee';
 import InxPiercing from '@/components/InxPiercing';
 
-const artists = [
-  ['Matt Egan', 'mattegantattoo', 'https://www.getink.app/artists/mattegantattoo'],
-  ['Victoria Egan', 'victoriaegantattoo', 'https://ig.me/m/victoriaegantattoo'],
-  ['Naomi Pigott', 'naomi.inx_', 'https://www.getink.app/artists/naomi.inx'],
-  ['Luke Washington', 'washingtonink', ''],
-  ['Lily May / Bugz', 'bugz_tattoo', ''],
-  ['Miki Peach', 'mikipeachtattoo', 'https://www.getink.app/artists/mikipeachtattoo'],
-  ['Zoey Levi', 'zoeylevi_tattoo', ''],
-  ['Todd', 'todds_ink', 'https://www.getink.app/artists/todds_ink'],
-] as const;
+import { artists } from '@/data/artists';
+
 export default function Home() {
   return (
     <>
@@ -51,8 +43,29 @@ export default function Home() {
         <InxGallery />
         <InxPiercing />
         <InxCoffee />
-        <section id="book" className="inx-interim inx-interim-dark">
-          <div className="inx-interim-inner"><h2>Make it yours.</h2><div><p>Enquire with your chosen artist. Walk-ins available, subject to artist availability.</p><p><Link href="/tattoos" style={{textDecoration:"underline",textUnderlineOffset:"4px"}}>Explore tattoo styles &amp; session prices</Link></p><div className="inx-links">{artists.map(([name, handle, booking]) => <a key={handle} href={booking || `https://www.instagram.com/${handle}/`} target="_blank" rel="noreferrer">{name}</a>)}</div></div></div>
+        <section id="book" className="inx-booking-panel" aria-labelledby="inx-booking-title">
+          <div className="inx-booking-inner">
+            <div className="inx-booking-copy">
+              <p className="inx-booking-kicker">THE NEXT MARK / INX</p>
+              <h2 id="inx-booking-title">MAKE IT<br /><em>yours.</em></h2>
+              <p>Got an idea? Take it to the artist whose work feels right for you. Walk-ins welcome, subject to availability.</p>
+              <Link className="inx-booking-prices" href="/tattoos">STYLES &amp; SESSION PRICES</Link>
+            </div>
+            <div className="inx-booking-directory">
+              <div className="inx-booking-directory-head">
+                <h3>Choose your artist.</h3>
+                <span>DIRECT ENQUIRIES</span>
+              </div>
+              <div className="inx-booking-tickets">
+                {artists.map(artist => (
+                  <a key={artist.handle} className="inx-booking-ticket" href={artist.booking || `https://www.instagram.com/${artist.handle}/`} target="_blank" rel="noreferrer" style={{ backgroundColor: artist.accent, color: artist.ink }} aria-label={`Enquire with ${artist.name}`}>
+                    <span>{artist.name}</span>
+                    <span aria-hidden="true" className="inx-booking-ticket-stub">INX</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
         </section>
       </main>
       <InxFooter />
