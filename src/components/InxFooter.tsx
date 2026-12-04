@@ -27,7 +27,7 @@ export default function InxFooter({ homeHref = "" }: { homeHref?: string } = {})
             <Link href="/who-we-are">Who TF are we?</Link>
             <a href={`${homeHref}#artists`}>The artists</a>
             <Link href="/gallery">Tattoo work</Link>
-            <a href={`${homeHref}#piercing`}>Piercings</a>
+            <Link href="/piercing">Piercings</Link>
             <Link href="/coffee">INX Coffee Co.</Link>
             <Link href="/careers">Join the team</Link>
           </nav>

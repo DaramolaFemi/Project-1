@@ -45,7 +45,7 @@ export default function WhoWeAre() {
           <p className="inx-about-eyebrow">MORE THAN ONE WAY TO EXPRESS YOURSELF.</p>
           <div className="inx-about-service-grid">
             <a href="/#artists"><h2>TATTOOS.</h2><p>Find an artist and explore their style.</p><span>THE ARTISTS</span></a>
-            <a href="/#piercing"><h2>PIERCINGS.</h2><p>Explore body piercing with Zoey Levi.</p><span>PIERCING</span></a>
+            <a href="/piercing"><h2>PIERCINGS.</h2><p>Explore body piercing with Zoey Levi.</p><span>PIERCING</span></a>
             <a href="/#coffee"><h2>COFFEE.</h2><p>Discover INX Coffee Co. and speciality coffee.</p><span>INX COFFEE CO.</span></a>
           </div>
         </section>

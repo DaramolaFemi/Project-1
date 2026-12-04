@@ -7,6 +7,7 @@ import InxArtistCarousel from '@/components/InxArtistCarousel';
 import InxReviews from '@/components/InxReviews';
 import InxGallery from '@/components/InxGallery';
 import InxCoffee from '@/components/InxCoffee';
+import InxPiercing from '@/components/InxPiercing';
 
 // The previous Nocturne lower sections remain in the repository. For this
 // first INX preview, truthful interim links replace the fictional profiles
@@ -51,9 +52,7 @@ export default function Home() {
         </section>
         <InxReviews />
         <InxGallery />
-        <section id="piercing" className="inx-interim inx-interim-dark">
-          <div className="inx-interim-inner"><h2>More than ink.</h2><div><p>Body piercing with Zoey Levi.</p><div className="inx-links"><a href="https://www.instagram.com/zoeylevi_piercing/" target="_blank" rel="noreferrer">Explore piercing</a></div></div></div>
-        </section>
+        <InxPiercing />
         <InxCoffee />
         <section id="book" className="inx-interim inx-interim-dark">
           <div className="inx-interim-inner"><h2>Make it yours.</h2><div><p>Enquire with your chosen artist. Walk-ins available, subject to artist availability.</p><div className="inx-links">{artists.map(([name, handle, booking]) => <a key={handle} href={booking || `https://www.instagram.com/${handle}/`} target="_blank" rel="noreferrer">{name}</a>)}</div></div></div>
