@@ -129,11 +129,11 @@ export default function Header({ homeHref = "", skipTarget = "#studio", currentP
 
           <nav ref={navigation} id="main-navigation" aria-label="Main navigation" className={open ? 'navigation is-open' : 'navigation'}>
             {open && <div className="inx-menu-ink-wash" aria-hidden="true">
-              <svg viewBox="0 0 400 860" preserveAspectRatio="none" focusable="false">
-                <path fill="#ffd500" d="M-80-90H480V573C453 619 464 719 432 755C414 776 395 708 376 744C355 783 373 849 346 876C316 900 314 813 290 803C265 792 259 854 235 868C207 884 199 799 173 785C145 766 150 840 125 852C95 865 91 747 65 743C40 740 53 807 23 794C-6 782 6 724-23 718L-80 730Z"/>
-                <path fill="#e1b800" opacity=".55" d="M-20 593C71 632 80 711 155 675S272 707 307 636S374 594 425 629V-30H-20Z"/>
-                <g fill="#ffd500"><ellipse cx="22" cy="844" rx="13" ry="26" transform="rotate(-18 22 844)"/><ellipse cx="94" cy="894" rx="8" ry="19"/><ellipse cx="278" cy="914" rx="16" ry="26"/><circle cx="380" cy="819" r="7"/><circle cx="55" cy="826" r="4"/></g>
-                <g fill="#0b0b0b" opacity=".8"><path d="M334 20c-37 13-58 52-20 65 22 8 17-29 45-33 24-4 16-47-25-32Z"/><circle cx="281" cy="43" r="7"/><circle cx="373" cy="99" r="5"/><circle cx="308" cy="111" r="3"/><path d="M51 234c-18 8-16 24 0 23s21-24 0-23Z"/></g>
+              <svg viewBox="0 0 220 240" focusable="false">
+                <path fill="#ffd500" d="M107 49C117 45 124 32 132 20C140 8 145 14 140 29L133 48C148 54 165 45 182 42C192 40 198 46 188 53L164 70C175 80 185 84 197 89C211 95 207 104 194 102L169 100C167 118 155 126 148 136C139 148 153 172 145 182C137 193 131 178 128 164L120 143C109 150 103 150 94 146L79 167C70 179 61 172 67 158L75 137C62 132 60 119 45 116L22 118C8 119 8 110 20 105L48 94C43 81 36 73 28 68C16 60 22 52 35 57L61 68C71 54 88 55 96 45L96 29C95 18 104 15 106 28Z"/>
+                <path fill="#0b0b0b" d="M109 64C123 67 135 58 146 67C157 77 146 87 152 98C159 111 143 117 132 120C119 124 120 142 110 139C102 136 105 125 96 124C79 126 66 112 72 98C75 91 59 86 69 79C78 73 85 82 95 73Z"/>
+                <g fill="#ffd500"><ellipse cx="181" cy="28" rx="4" ry="8" transform="rotate(39 181 28)"/><circle cx="55" cy="34" r="5"/><ellipse cx="202" cy="68" rx="6" ry="3"/><circle cx="31" cy="143" r="4"/><ellipse cx="161" cy="169" rx="5" ry="10"/><ellipse cx="111" cy="190" rx="4" ry="12"/><circle cx="91" cy="212" r="3"/><circle cx="153" cy="208" r="3"/></g>
+                <g fill="#0b0b0b"><circle cx="91" cy="59" r="3"/><circle cx="151" cy="127" r="4"/><ellipse cx="105" cy="151" rx="2" ry="7"/></g>
               </svg>
             </div>}
             <div className="nav-mobile-intro mono" aria-hidden="true">

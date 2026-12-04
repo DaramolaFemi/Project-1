@@ -759,15 +759,15 @@
  .inx-menu-ticket-stub>span{display:grid;place-content:center;width:53px;height:53px;border:2px solid #111;border-radius:50%;text-align:center;font:900 17px/.95 Impact,Haettenschweiler,'Arial Narrow',sans-serif;transform:rotate(9deg)}
  .inx-header .nav-mobile-foot{flex:none;padding-top:17px;font-size:7px;gap:8px}
  .inx-header .navigation.is-open .inx-menu-ink-wash{display:block!important;position:fixed;inset:0;z-index:8;pointer-events:none;overflow:hidden;visibility:hidden}
- .inx-menu-ink-wash svg{display:block;width:100%;height:116%;overflow:visible;transform-origin:88% 9%}
+ .inx-menu-ink-wash svg{position:absolute;display:block;width:clamp(112px,40vw,180px);height:auto;top:clamp(80px,15svh,130px);right:9%;overflow:visible;transform-origin:62% 24%}
 }
 @media(max-width:767px) and (prefers-reduced-motion:no-preference){
- .inx-header .navigation.is-open .inx-menu-ink-wash{animation:inx-menu-wash-layer 1.08s linear both}
- .inx-header .navigation.is-open .inx-menu-ink-wash svg{animation:inx-menu-wash-flow 1.08s cubic-bezier(.2,.66,.25,1) both}
- .inx-header .navigation.is-open .nav-links,.inx-header .navigation.is-open .nav-mobile-intro,.inx-header .navigation.is-open .nav-book-mobile,.inx-header .navigation.is-open .nav-mobile-foot{animation:inx-menu-copy-in .55s .25s both}
+ .inx-header .navigation.is-open .inx-menu-ink-wash{animation:inx-menu-wash-layer 1.65s linear both}
+ .inx-header .navigation.is-open .inx-menu-ink-wash svg{animation:inx-menu-wash-flow 1.65s both}
+ .inx-header .navigation.is-open .nav-links,.inx-header .navigation.is-open .nav-mobile-intro,.inx-header .navigation.is-open .nav-book-mobile,.inx-header .navigation.is-open .nav-mobile-foot{animation:inx-menu-copy-in .35s .05s both}
 }
-@keyframes inx-menu-wash-layer{0%{visibility:visible;opacity:.85}15%,60%{visibility:visible;opacity:1}98%{visibility:visible;opacity:0}100%{visibility:hidden;opacity:0}}
-@keyframes inx-menu-wash-flow{0%{transform:translate(10%,-15%) scale(.12,.08) rotate(-8deg)}22%{transform:translate(0,-8%) scale(1.12,1.05)}38%{transform:translate(0,-3%) scale(1,1)}66%{transform:translate(0,42%) scale(1,.85)}100%{transform:translate(0,118%) scale(1,.65)}}
+@keyframes inx-menu-wash-layer{0%{visibility:visible;opacity:0}12%,32%{visibility:visible;opacity:1}75%{visibility:visible;opacity:.48}99%{visibility:visible;opacity:0}100%{visibility:hidden;opacity:0}}
+@keyframes inx-menu-wash-flow{0%{transform:translate(38px,-36px) scale(.08) rotate(-12deg);animation-timing-function:cubic-bezier(.15,.72,.25,1)}13%{transform:translate(0,0) scale(1.05,.94) rotate(-5deg)}25%{transform:translate(0,2px) scale(.96,1) rotate(-4deg);animation-timing-function:ease-in-out}65%{transform:translate(-4px,36px) scale(.77,1.13) rotate(-3deg)}100%{transform:translate(-7px,95px) scale(.25,1.18) rotate(-2deg)}}
 @keyframes inx-menu-copy-in{from{opacity:0}to{opacity:1}}
 @media(max-width:360px){
  .inx-header .navigation{padding-inline:16px}
@@ -783,4 +783,27 @@
 @media(max-width:767px) and (prefers-reduced-motion:reduce){
  .inx-header .navigation,.inx-header .navigation.is-open{transition:none}
  .inx-header .navigation.is-open .inx-menu-ink-wash{display:none!important}
+}
+
+/* Mobile machine CTA: a restrained outline, ink-filled while pressed.
+   Keep a 44px touch target; only the visible border is smaller. */
+@media(max-width:767px){
+ #machine.cinematic-hero .hero-actions .button-bone{
+  position:relative;isolation:isolate;flex:none;width:fit-content;min-width:0;
+  min-height:44px;padding:7px 11px;border:0;background:transparent;
+  color:#ffd500;font-size:10px;font-weight:700;letter-spacing:.025em;box-shadow:none;
+  -webkit-tap-highlight-color:transparent;
+ }
+ #machine.cinematic-hero .hero-actions .button-bone::before{
+  content:"";position:absolute;inset:6px 0;z-index:-1;pointer-events:none;
+  border:1px solid #ffd500;background:transparent;
+  transition:background-color .16s ease;
+ }
+ #machine.cinematic-hero .hero-actions .button-bone:active,
+ #machine.cinematic-hero .hero-actions .button-bone:focus-visible{color:#111}
+ #machine.cinematic-hero .hero-actions .button-bone:active::before,
+ #machine.cinematic-hero .hero-actions .button-bone:focus-visible::before{background:#ffd500}
+}
+@media(max-width:767px) and (prefers-reduced-motion:reduce){
+ #machine.cinematic-hero .hero-actions .button-bone::before{transition:none}
 }
