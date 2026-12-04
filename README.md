@@ -49,4 +49,4 @@ Confirm studio locations, roster, rates, review excerpts, contact details, polic
 
 Search indexing is disabled until the studio approves the official launch.
 
-Production: https://project-1-lac-phi.vercel.app
+Production: https://inx-tattoo-studio.vercel.app
