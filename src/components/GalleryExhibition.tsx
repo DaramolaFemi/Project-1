@@ -56,6 +56,7 @@ export default function GalleryExhibition({ photos, full = false }: { photos: Ph
         <div className="inx-gallery-end">
           {!full && <Link className="inx-gallery-more" href="/gallery">EXPLORE ALL THE WORK</Link>}
           {full && <Link className="inx-gallery-more" href="/#artists">MEET THE ARTISTS</Link>}
+          <Link className="inx-gallery-more" href="/tattoos">FIND YOUR STYLE &amp; PRICING</Link>
           <a className="inx-gallery-book" href={full ? "/#book" : "#book"}>MAKE IT YOURS</a>
         </div>
       </div>

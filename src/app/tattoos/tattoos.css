@@ -1,0 +1,59 @@
+/* INX tattoo guide — editorial index and individual price sheets. */
+.inx-tattoo-guide{background:#0b0b0b;color:#f4f1e9;overflow:hidden}
+.inx-tattoo-guide section{scroll-margin-top:90px}
+.inx-guide-hero,.inx-guide-index,.inx-guide-rates,.inx-guide-end{padding:clamp(30px,4.5vw,65px) var(--gutter)}
+.inx-guide-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:center;gap:clamp(24px,5vw,80px);padding-top:clamp(115px,11vw,160px);background:radial-gradient(ellipse at 80% 50%,#26231b,transparent 60%)}
+.inx-guide-kicker{font:700 10px/1.4 var(--mono);letter-spacing:.07em;color:#ffd500;margin:0 0 14px}
+.inx-guide-hero h1{font:900 clamp(53px,7.8vw,120px)/.89 Impact,Haettenschweiler,'Arial Narrow',sans-serif;letter-spacing:-.035em;transform:rotate(-2deg);transform-origin:left center;margin:0 0 22px}
+.inx-guide-hero h1 span{display:inline-block;background:#ffd500;color:#111;padding:.04em .13em .07em;transform:skewX(-5deg)}
+.inx-guide-hero p:not(.inx-guide-kicker),.inx-guide-end p{font:400 15px/1.6 var(--sans);max-width:42ch;margin:0 0 15px}
+.inx-guide-hero .inx-guide-lead{font-weight:900;font-size:clamp(20px,2vw,30px);line-height:1.2}
+.inx-guide-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.inx-guide-actions a,.inx-guide-end>a,.inx-guide-enquire{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 15px;background:#ffd500;color:#111;font:900 11px/1.2 var(--sans);letter-spacing:.04em;border:2px solid #ffd500;transform:skewX(-5deg)}
+.inx-guide-actions a:last-child,.inx-guide-end>a:last-child{background:transparent;color:#f4f1e9;border-color:#f4f1e9}
+.inx-guide-collage{height:clamp(265px,30vw,440px);position:relative;margin:10px 12px}
+.inx-guide-collage figure{position:absolute;overflow:hidden;margin:0;border:3px solid #f4f1e9;box-shadow:5px 5px 0 #111;background:#222}
+.inx-guide-collage img{object-fit:cover}
+.inx-guide-collage figure:first-child{inset:0 30% 5% 0;transform:rotate(-4deg)}
+.inx-guide-collage figure:nth-child(2){inset:25% 0 0 57%;transform:rotate(7deg)}
+.inx-guide-collage span{position:absolute;top:0;right:0;background:#ffd500;color:#111;border:2px solid #111;padding:12px;transform:rotate(8deg);font:900 clamp(15px,2vw,27px)/.95 Impact,sans-serif}
+.inx-guide-index{background:#f4f1e9;color:#111}
+.inx-guide-index .inx-guide-kicker{color:#111}
+.inx-guide-index header,.inx-guide-rates header{display:flex;align-items:end;justify-content:space-between;gap:22px;margin-bottom:24px}
+.inx-guide-index h2,.inx-guide-rates h2,.inx-guide-end h2{font:900 clamp(32px,4.3vw,64px)/.98 Impact,Haettenschweiler,'Arial Narrow',sans-serif;letter-spacing:-.02em;margin:0}
+.inx-guide-index h2 em,.inx-guide-rates h2 em{font:400 italic .9em/1 var(--serif)}
+.inx-guide-index header>a{font:900 11px/1.3 var(--mono);text-decoration:underline;text-underline-offset:4px}
+.inx-guide-styles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid #111;border-left:1px solid #111}
+.inx-guide-styles article{padding:clamp(15px,2vw,26px);border-bottom:1px solid #111;border-right:1px solid #111}
+.inx-guide-styles article:nth-child(4n+2){background:#ffd500}
+.inx-guide-styles h3,.inx-guide-rate-grid h3{font:900 clamp(20px,2vw,29px)/1.12 var(--sans);letter-spacing:-.04em;margin:0 0 9px}
+.inx-guide-styles p,.inx-guide-rate-grid p,.inx-guide-rates header>p{font:400 13px/1.55 var(--sans);margin:0 0 13px}
+.inx-guide-artist-links{display:flex;flex-wrap:wrap;gap:6px}
+.inx-guide-artist-links a{border:1px solid #111;padding:6px 8px;font:700 11px/1.2 var(--sans)}
+.inx-guide-artist-links a:hover{background:#111;color:#f4f1e9}
+.inx-guide-rates header>p{max-width:42ch;margin:0;color:#dedbd1}
+.inx-guide-rate-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.inx-guide-rate-grid article{display:flex;flex-direction:column;align-items:flex-start;scroll-margin-top:95px;background:#f4f1e9;color:#111;border:1px solid #111;padding:clamp(16px,2.1vw,28px);min-width:0}
+.inx-guide-rate-grid article:target{outline:3px solid #ffd500;outline-offset:2px}
+.inx-guide-rate-grid dl{width:100%;margin:0 0 10px;border-top:1px solid #111}
+.inx-guide-rate-grid dl div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid #1114;font:400 13px/1.4 var(--sans)}
+.inx-guide-rate-grid dd{font-weight:900;white-space:nowrap;margin:0}
+.inx-guide-rate-grid small{font:400 9px/1.4 var(--mono);margin-bottom:15px;color:#514b40}
+.inx-guide-rate-grid .inx-guide-quote{border-top:1px solid #111;padding-top:12px;color:#514b40}
+.inx-guide-enquire{margin-top:auto;border-color:#111;background:#ffd500;box-shadow:2px 2px 0 #111}
+.inx-guide-note{font:400 12px/1.6 var(--sans);color:#d7d2c6;margin:18px 0 0;max-width:80ch}
+.inx-guide-end{display:flex;align-items:center;gap:15px;flex-wrap:wrap;border-top:1px solid #f4f1e944}
+.inx-guide-end>div{margin-right:auto}
+.inx-guide-end h2{margin-bottom:9px}
+.inx-tattoo-guide a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media(max-width:767px){
+ .inx-guide-hero,.inx-guide-index,.inx-guide-rates,.inx-guide-end{padding:30px 22px}
+ .inx-guide-hero{grid-template-columns:1fr;gap:20px;padding-top:102px}
+ .inx-guide-hero h1{font-size:clamp(53px,16vw,90px)}
+ .inx-guide-collage{height:clamp(230px,68vw,360px)}
+ .inx-guide-index header,.inx-guide-rates header{align-items:flex-start;flex-direction:column;gap:13px;margin-bottom:18px}
+ .inx-guide-styles,.inx-guide-rate-grid{grid-template-columns:1fr}
+ .inx-guide-rates h2,.inx-guide-index h2{font-size:clamp(34px,9vw,52px)}
+ .inx-guide-end{align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){.inx-tattoo-guide *{scroll-behavior:auto}}

@@ -707,3 +707,18 @@
 
 /* Todd's supplied portrait: retain the head and shoulders in the existing frame. */
 .inx-portrait-todd img{object-position:50% 28%}
+
+/* Footer: two published studio addresses and an additional social contact. */
+.inx-print-footer .inx-footer-locations{display:grid;gap:7px;min-width:0}
+.inx-print-footer .inx-footer-locations address{margin:0}
+.inx-print-footer .inx-footer-locations a{display:inline-block}
+.inx-print-footer .inx-footer-locations small{font:400 10px/1.4 var(--sans);max-width:25ch}
+.inx-print-footer .inx-footer-contact-icons{gap:4px}
+.inx-print-footer .inx-footer-contact-icons>a,.inx-print-footer .inx-footer-contact-icons>span{flex:none;width:29px;height:29px}
+.inx-print-footer .inx-footer-contact-icons svg{width:16px;height:16px}
+@media(max-width:767px){
+ .inx-print-footer .inx-footer-contact{grid-template-rows:auto auto auto;align-content:start}
+ .inx-print-footer .inx-footer-locations{grid-column:1;grid-row:2/span 3}
+ .inx-print-footer .inx-footer-contact-icons{grid-column:2;grid-row:2;align-self:start}
+ .inx-print-footer .inx-footer-contact>a[href^="mailto:"],.inx-print-footer .inx-footer-contact>a[href^="tel:"]{grid-column:2;align-self:start}
+}

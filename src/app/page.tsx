@@ -55,7 +55,7 @@ export default function Home() {
         <InxPiercing />
         <InxCoffee />
         <section id="book" className="inx-interim inx-interim-dark">
-          <div className="inx-interim-inner"><h2>Make it yours.</h2><div><p>Enquire with your chosen artist. Walk-ins available, subject to artist availability.</p><div className="inx-links">{artists.map(([name, handle, booking]) => <a key={handle} href={booking || `https://www.instagram.com/${handle}/`} target="_blank" rel="noreferrer">{name}</a>)}</div></div></div>
+          <div className="inx-interim-inner"><h2>Make it yours.</h2><div><p>Enquire with your chosen artist. Walk-ins available, subject to artist availability.</p><p><Link href="/tattoos" style={{textDecoration:"underline",textUnderlineOffset:"4px"}}>Explore tattoo styles &amp; session prices</Link></p><div className="inx-links">{artists.map(([name, handle, booking]) => <a key={handle} href={booking || `https://www.instagram.com/${handle}/`} target="_blank" rel="noreferrer">{name}</a>)}</div></div></div>
         </section>
       </main>
       <InxFooter />
