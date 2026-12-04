@@ -61,7 +61,7 @@ export default function InxFooter({ homeHref = "" }: { homeHref?: string } = {})
           <a href="#top" aria-label="INX, return to top"><Image src="/inx-logo.svg" width={1024} height={474} alt="INX" unoptimized /></a>
           <span>TATTOO STUDIO<br />LINCOLN, UK</span>
         </div>
-        <div className="inx-footer-bottom"><span>© {new Date().getFullYear()} INX TATTOO STUDIO</span><a className="inx-designer-credit" href="https://fearme.xyz" target="_blank" rel="noreferrer">Designed by <strong>Femi</strong></a><a href="#top">BACK TO TOP</a></div>
+        <div className="inx-footer-bottom"><span>© {new Date().getFullYear()} INX TATTOO STUDIO</span>{/* <a className="inx-designer-credit" href="https://fearme.xyz" target="_blank" rel="noreferrer">Designed by <strong>Femi</strong></a> */}<a href="#top">BACK TO TOP</a></div>
       </div>
     </footer>
   );
