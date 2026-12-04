@@ -1,44 +1,52 @@
-# Nocturne Tattoo House
+# INX Tattoo Studio
 
-An editorial tattoo-house website built with Next.js, TypeScript, React Three Fiber, Three.js, and GSAP ScrollTrigger.
+A responsive studio website for INX in Lincoln, built with Next.js, TypeScript, React, Three.js and GSAP.
 
-## Run
+## Development
+
+Node.js 20.9 or newer is required.
 
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 
-Open http://localhost:3000. For production: `npm run build && npm start`.
+Open http://localhost:3000.
 
 ```sh
 npm run lint
 npm run typecheck
 npm run build
+npm start
 ```
 
-Node 20.9 or newer is required (developed with Node 24).
+## Pages
 
-## Source map
+- `/`: studio, artists, reviews, selected work, piercing, coffee and enquiries.
+- `/who-we-are`: studio introduction.
+- `/gallery`: complete tattoo portfolio.
+- `/tattoos`: styles and artist pricing.
+- `/piercing`: piercing information and enquiries.
+- `/coffee`: INX Coffee Co.
+- `/careers`: studio opportunities.
+- `/da-rules`: studio policies.
 
-- `src/app/page.tsx`: server-rendered editorial sections and artist content.
-- `src/app/globals.css`: art direction and responsive layouts.
-- `src/app/layout.tsx`: self-hosted typography and metadata.
-- `src/components/Hero.tsx`: 300svh native-scroll sticky sequence, reversible GSAP timeline, media-query cleanup.
-- `src/components/MachineScene.tsx`: original geometric tattoo machine, environment light panels, demand rendering, capped DPR, mobile simplification, fixed mobile camera, reduced-motion still state.
-- `src/components/Header.tsx`: responsive navigation and Escape handling.
-- `src/components/Gallery.tsx`: six-image editorial gallery and native modal dialog, focus restoration, Escape and previous/next keyboard controls.
-- `src/components/BookingForm.tsx`: appointment-request interface with a copyable consultation note.
-- `public/images/`: compressed WebP photography and art-direction assets.
-- `docs/art-direction.md`: visual decisions.
-- `scripts/verify-browser.mjs`: local regression checks using the `agent-browser` CLI. Set `NOCTURNE_BROWSER_CLI` if it is not on your PATH; run with the dev server on port 3000.
+## Implementation
 
-## Launch checklist
+- Shared navigation and footer in `src/components`.
+- The tattoo machine uses a scroll-driven Three.js scene, with reduced-motion and WebGL fallback handling.
+- Section entrances use CSS and Intersection Observer; scroll restoration is managed separately.
+- Photography is stored locally in `public/images`.
+- Artist enquiries link to existing booking or contact channels.
 
-Confirm studio contact details and connect the preferred booking workflow before launch.
+## Configuration
 
-Set `NEXT_PUBLIC_SITE_URL` to the final HTTPS origin for social metadata.
+`NEXT_PUBLIC_SITE_URL` sets the canonical metadata origin. The default is the current Vercel production URL. Optional `NEXT_PUBLIC_INX_EMAIL` and `NEXT_PUBLIC_INX_PHONE` configure the footer contact details.
 
-The 3D scene requires WebGL; a text composition remains if WebGL initialization fails. Reduced-motion users get a composed still machine and normal-length introduction. Mobile uses fewer coil rings and screws, a stable camera, and scaled separation instead of camera travel.
+## Release checklist
 
-Run `npm run typecheck` and `npm run build` before release.
+Confirm studio locations, roster, rates, review excerpts, contact details, policies and photo usage permissions with the studio. Verify external booking links and test navigation, scroll restoration, keyboard access and animations on physical devices.
+
+Search indexing is disabled until the studio approves the official launch.
+
+Production: https://project-1-lac-phi.vercel.app

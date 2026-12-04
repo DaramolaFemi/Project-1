@@ -1,4 +1,4 @@
-/* Nocturne site navigation: quiet when the film opens, precise once the page moves. */
+/* Shared navigation. */
 .site-header {
   position: fixed;
   inset: 0 0 auto;

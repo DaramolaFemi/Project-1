@@ -92,7 +92,7 @@
 
 @media(max-width:767px){#machine.cinematic-hero .hero-title{font-size:clamp(62px,15.6vw,105px)}}
 
-/* V2 — reference-led punk editorial composition. */
+/* reference-led punk editorial composition. */
 .inx-opening{background:#080808;padding-top:clamp(105px,8vw,132px);padding-inline:clamp(24px,3.8vw,70px)}
 .inx-opening:before{background:radial-gradient(ellipse at 60% 40%,#171612 0%,transparent 55%),#080808;opacity:1}
 .inx-opening:after{background-image:url('/images/inx/hero-grain.svg');background-size:100% 100%;opacity:.55;mix-blend-mode:screen;z-index:1}
@@ -164,7 +164,7 @@
 @media(max-width:767px){.inx-opening{padding:100px 22px 0}.inx-opening-inner{display:flex;gap:5px}.inx-hero-copy{align-self:stretch;padding:5px 0 10px}.inx-hero-kicker{margin-bottom:23px}.inx-headline{font-size:clamp(48px,13.8vw,102px);transform:rotate(-2deg) skewX(-4deg)}.inx-headline .inx-headline-accent{margin-top:6px}.inx-hero-description{font-size:13px;margin-top:23px}.inx-actions{margin-top:19px;gap:10px}.inx-button{min-height:46px;font-size:13px}.inx-collage{height:clamp(310px,93vw,540px);margin:12px 12px 9px 0}.inx-photo{padding:2px}.inx-photo-main{left:14%;top:11%;width:49%;height:82%}.inx-photo-bird{left:56%;top:0;width:31%;height:52%}.inx-photo-flower{left:78%;top:19%;width:29%;height:58%}.inx-photo-tarot{left:0;top:59%;width:26%;height:41%}.inx-photo-butterfly{left:54%;top:70%;width:43%;height:32%}.inx-walkin{left:-1%;top:36%;min-width:clamp(77px,24vw,120px);font-size:clamp(14px,4vw,23px)}.inx-location{left:58%;top:56%;font-size:13px;padding:8px 10px}.inx-about-sticker{right:-5%;bottom:-2%;width:86px;font-size:15px}.inx-hero-footer{margin-top:18px;font-size:8px;min-height:42px}.inx-hero-footer>a{display:block}.inx-sculpture{left:45%;top:9%;width:55vw;opacity:.52}.inx-art-scratches{background-size:cover;opacity:.6}.inx-art-wordmark{font-size:74vw;bottom:-.48em}.inx-edge-ink-left{width:28%;left:-20%}.inx-edge-ink-right{width:32%;right:-22%}.inx-footer-sheet{padding:65px 22px 0}.inx-footer-intro{display:block;padding-bottom:33px}.inx-footer-kicker{font-size:9px;margin-bottom:17px}.inx-footer-intro h2{font-size:clamp(42px,11vw,80px);margin-bottom:25px}.inx-footer-intro>p:not(.inx-footer-kicker){font-size:14px;max-width:28rem}.inx-footer-cta{display:inline-block;font-size:13px}.inx-footer-directory{grid-template-columns:1fr 1fr;gap:26px 22px;padding:28px 0}.inx-footer-directory h3{font-size:14px;margin-bottom:4px}.inx-footer-directory a,.inx-footer-contact address{font-size:13px}.inx-footer-contact{grid-column:1/-1;border-top:1px solid #222222;padding-top:25px}.inx-footer-contact:before{display:none}.inx-footer-mark{gap:12px;margin-top:35px;padding-bottom:20px}.inx-footer-mark>a{width:70%}.inx-footer-mark>span{font-size:10px}.inx-footer-bottom{font-size:8px;gap:8px}.inx-footer-bottom>span:nth-child(2){display:none}}
 @media(max-width:360px){.inx-opening{padding-inline:16px}.inx-headline{font-size:13.4vw}.inx-hero-description{font-size:12px}.inx-button{font-size:11px}.inx-footer-sheet{padding-inline:16px}}
 
-/* V3 — anchor ornament to copy; never position strokes across readable text. */
+/* anchor ornament to copy; never position strokes across readable text. */
 .inx-opening:after{background-image:radial-gradient(rgba(245,241,233,.33) .45px,transparent .7px);background-size:4px 4px;opacity:.12;z-index:1}
 .inx-art-scratches{mask-image:linear-gradient(90deg,transparent 0 36%,#000 54%);opacity:.78}
 .inx-copy-crown{position:absolute;top:-20px;left:-4px;width:50px;height:36px;transform:rotate(-11deg);background:url('/images/inx/crown-mark.svg') center/contain no-repeat;pointer-events:none}
@@ -199,7 +199,7 @@
  .inx-hero-kicker{margin-top:7px}
 }
 
-/* V4: a compact split-stock footer and a physical appointment-book CTA. */
+/* a compact split-stock footer and a physical appointment-book CTA. */
 @media(min-width:768px){
  .inx-print-edge{height:8px;background:linear-gradient(#0b0b0b 0 3px,#ffd500 3px 6px,#f4f1e9 6px)}
  .inx-print-edge:after{display:none}
@@ -312,7 +312,7 @@
 
 @media(prefers-reduced-motion:reduce){#machine.cinematic-hero .inx-craft-reveal,#machine.cinematic-hero .inx-expression-reveal{display:none}}
 
-/* V5 — mobile CTA order and a compact, diagonal split footer. */
+/* mobile CTA order and a compact, diagonal split footer. */
 .inx-actions-mobile{display:none}
 @media(max-width:767px){
  .inx-opening{padding-top:clamp(87px,12svh,100px)}
@@ -365,7 +365,7 @@
  .inx-print-footer .inx-footer-sheet{padding-inline:16px}
  .inx-print-footer .inx-footer-directory,.inx-print-footer .inx-footer-bottom{margin-inline:-16px;padding-inline:16px}
 }
-/* Dedicated About page: shared INX identity, no layout changes on existing desktop pages. */
+/* About page. */
 .inx-about-page{background:#0b0b0b;color:#f4f1e9}
 .inx-about-page a:focus-visible{outline:2px solid currentColor;outline-offset:5px}
 .inx-about-opening{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(26px,5vw,84px);padding:clamp(112px,13vw,175px) var(--gutter) clamp(45px,7vw,100px);overflow:hidden}
@@ -424,7 +424,7 @@
 }
 @media(prefers-reduced-motion:reduce){.inx-about-cta,.inx-about-service-grid>a{transition:none}}
 
-/* V6: mobile-only hero hierarchy, story panel and flash-sheet artist carousel. */
+/* mobile-only hero hierarchy, story panel and flash-sheet artist carousel. */
 .inx-about-mobile-story{display:none}
 @media(max-width:767px){
  .inx-opening .inx-art-wordmark,.inx-opening .inx-art-drips{display:none}
@@ -504,7 +504,7 @@
 }
 @media(prefers-reduced-motion:reduce){.inx-flash-progress span{transition:none}}
 
-/* V7 — a single, responsive studio story; three photographs on narrow screens. */
+/* a single, responsive studio story; three photographs on narrow screens. */
 .inx-studio-intro{padding:0;border:0;background:#101010;scroll-margin-top:90px}
 .inx-studio-panel{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:clamp(40px,8vw,135px);align-items:center;padding:clamp(45px,6vw,98px) var(--gutter) 24px;background:#101010;color:#f4f1e9;border-top:2px solid #ffd500;border-bottom:1px solid #f4f1e94d}
 .inx-studio-panel:before{content:"";position:absolute;inset:0;z-index:-2;background:url('/images/inx/paper-grain.svg') center/230px;opacity:.16;mix-blend-mode:screen;pointer-events:none}
@@ -566,7 +566,7 @@
 }
 @media(prefers-reduced-motion:reduce){.inx-studio-read{transition:none}}
 
-/* V8 — shared artist carousel on every viewport, and compact mobile navigation. */
+/* shared artist carousel on every viewport, and compact mobile navigation. */
 .inx-artist-carousel{display:block;isolation:isolate;background:#f4f1e9;color:#111;padding:30px 0 24px;overflow:hidden}
 .inx-artist-heading{padding:0 22px}
 .inx-artist-heading .inx-studio-eyebrow{color:#111;margin-bottom:12px}
@@ -654,7 +654,7 @@
 }
 @media(prefers-reduced-motion:reduce){.inx-headline-letter,.inx-flash-card{transition:none}}
 
-/* Artist portraits use only the supplied photographs, without generated imagery. */
+/* Artist portraits. */
 .inx-flash-card .inx-flash-art{height:clamp(225px,64vw,285px);flex:none}
 .inx-flash-card .inx-flash-portrait{border:1px solid currentColor;background:#181818;overflow:hidden}
 .inx-flash-portrait img{object-fit:cover;object-position:50% 30%;transition:transform .35s ease}
@@ -686,7 +686,7 @@
 .site-header.inx-header .nav-link[aria-current="page"]::after{transform:scaleX(1)}
 @media(min-width:768px) and (max-width:1050px){.site-header.inx-header .nav-links{gap:clamp(9px,1.4vw,16px)}}
 
-/* Compact footer contact marks and signature; no layout changes elsewhere. */
+/* Footer contact links and signature. */
 .inx-print-footer .inx-footer-contact-icons{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px}
 .inx-print-footer .inx-footer-contact-icons>a,.inx-print-footer .inx-footer-contact-icons>span{display:grid;place-items:center;width:34px;height:34px;border:1px solid #111;color:#111;background:transparent;transition:background .2s,color .2s}
 .inx-print-footer .inx-footer-contact-icons>a:hover,.inx-print-footer .inx-footer-contact-icons>a:focus-visible{background:#ffd500;color:#111}

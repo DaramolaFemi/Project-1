@@ -2,7 +2,6 @@ import GalleryExhibition from './GalleryExhibition';
 import './inx-gallery.css';
 
 // Order prioritises variety of scale, linework, and composition.
-// All fourteen supplied photographs are stored locally in public/images/inx/gallery.
 const works = [
   { file: 'work-13.webp', title: 'Full back composition', style: 'Large scale' },
   { file: 'work-03.webp', title: 'Butterfly and floral tattoo', style: 'Colour & linework' },

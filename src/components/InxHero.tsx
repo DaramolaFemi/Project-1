@@ -2,7 +2,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import './inx.css';
 
-// Original INX photographs supplied for the concept, optimised without altering the artwork.
 const artwork = [
   { key: 'main', file: 'hero-dragon-sleeve.webp', alt: 'Intricate black and grey dragon sleeve tattoo', size: '(max-width: 767px) 54vw, 32vw' },
   { key: 'bird', file: 'hero-skeleton-jester.webp', alt: 'Illustrative skeleton jester tattoo', size: '(max-width: 767px) 39vw, 17vw' },

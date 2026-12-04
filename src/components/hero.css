@@ -1,4 +1,4 @@
-/* This sheet is scoped to the opening film; all lower-section styling is untouched. */
+/* Tattoo machine sequence. */
 .hero-sequence.cinematic-hero{height:390svh;background:#071711}
 .cinematic-hero .hero-pin{min-height:0;background:#071711}
 .cinematic-hero .hero-atmosphere{position:absolute;inset:0;z-index:0;overflow:hidden;background:radial-gradient(ellipse 56% 74% at 83% 10%,rgba(193,170,119,.21),transparent 64%),radial-gradient(ellipse 60% 73% at 73% 54%,rgba(54,101,73,.42),transparent 70%),radial-gradient(ellipse 44% 78% at 38% 107%,rgba(2,9,6,.82),transparent 68%),#071711}

@@ -4,3 +4,5 @@ out/
 .env*
 *.tsbuildinfo
 .DS_Store
+/AGENTS.md
+/CLAUDE.md

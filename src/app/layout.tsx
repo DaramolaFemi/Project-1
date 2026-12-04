@@ -11,7 +11,7 @@ import InxMotion from '@/components/InxMotion';
 import ScrollPosition from '@/components/ScrollPosition';
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://project-1-lac-phi.vercel.app'),
   icons: { icon: '/inx-logo.svg' },
   title: 'INX Tattoo Studio — Not your average studio.',
   description: 'Independent tattoo studio in Lincoln. Tattoos, piercings and speciality coffee.',

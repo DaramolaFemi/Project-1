@@ -9,9 +9,6 @@ import InxGallery from '@/components/InxGallery';
 import InxCoffee from '@/components/InxCoffee';
 import InxPiercing from '@/components/InxPiercing';
 
-// The previous Nocturne lower sections remain in the repository. For this
-// first INX preview, truthful interim links replace the fictional profiles
-// and studio photographs until each new section is designed.
 const artists = [
   ['Matt Egan', 'mattegantattoo', 'https://www.getink.app/artists/mattegantattoo'],
   ['Victoria Egan', 'victoriaegantattoo', 'https://ig.me/m/victoriaegantattoo'],
