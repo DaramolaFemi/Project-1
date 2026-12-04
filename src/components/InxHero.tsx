@@ -22,7 +22,6 @@ export default function InxHero() {
         <div className="inx-art-scratches" />
         <div className="inx-art-drips" />
       </div>
-      <div className="inx-lightning" aria-hidden="true"><i /><i /></div>
       <div className="inx-opening-inner">
         <div className="inx-hero-copy">
           <span className="inx-copy-crown" aria-hidden="true" />
