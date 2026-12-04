@@ -38,7 +38,7 @@ export default function InxCoffee({ full = false }: { full?: boolean } = {}) {
             <CoffeePhoto index={0} className="inx-coffee-main" priority={full} />
             <CoffeePhoto index={1} className="inx-coffee-small" />
             <CoffeePhoto index={2} className="inx-coffee-treat" />
-            <div className="inx-coffee-stamp" aria-hidden="true">GOOD<br />TO THE<br /><em>last drop.</em></div>
+            <div className="inx-coffee-stamp" aria-hidden="true"><span className="inx-coffee-stamp-copy">GOOD<br />TO THE<br /><em>last drop.</em></span></div>
           </div>
         </div>
         <div className="inx-coffee-strip"><span>HOT.</span><span>ICED.</span><span>SOMETHING SWEET.</span><span>INX COFFEE CO.</span></div>
