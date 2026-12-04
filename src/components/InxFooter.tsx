@@ -30,13 +30,12 @@ export default function InxFooter({ homeHref = "" }: { homeHref?: string } = {})
             <Link href="/gallery">Tattoo work</Link>
             <Link href="/tattoos">Styles &amp; pricing</Link>
             <Link href="/piercing">Piercings</Link>
-            <Link href="/coffee">INX Coffee Co.</Link>
             <Link href="/careers">Join the team</Link>
           </nav>
           <nav aria-label="Stories and socials">
             <h3>Off the skin</h3>
             <a href="https://www.instagram.com/inxtattoostudio/p/Df3A1RMCC3n/" target="_blank" rel="noreferrer">Meet the team</a>
-            <Link href="/coffee">Coffee stories</Link>
+            <Link href="/coffee">INX Coffee Co.</Link>
             <Link href="/da-rules">DA RULES</Link>
             <a href={`${homeHref}#book`}>Book a tattoo</a>
           </nav>
