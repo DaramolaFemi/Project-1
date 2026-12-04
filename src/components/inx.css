@@ -725,3 +725,13 @@
  .inx-print-footer .inx-footer-contact-icons{grid-column:2;grid-row:2;align-self:start}
  .inx-print-footer .inx-footer-contact>a[href^="mailto:"],.inx-print-footer .inx-footer-contact>a[href^="tel:"]{grid-column:2;align-self:start}
 }
+
+/* Fit the longer coffee label without squeezing the logo or hamburger. */
+@media(max-width:767px){
+ .site-header.inx-header .inx-mobile-quick-links{gap:clamp(7px,2.5vw,15px);min-width:0}
+ .site-header.inx-header .inx-mobile-quick-links a{font-size:clamp(9px,2.55vw,12px);letter-spacing:.015em}
+}
+@media(max-width:360px){
+ .site-header.inx-header .header-frame{column-gap:7px}
+ .site-header.inx-header .inx-mobile-quick-links{gap:7px}
+}

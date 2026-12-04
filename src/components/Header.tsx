@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import './header.css';
 
 const destinations = [
@@ -15,6 +15,8 @@ export default function Header({ homeHref = "", skipTarget = "#studio", currentP
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState('');
+  const [logoPressed, setLogoPressed] = useState(false);
+  const logoTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const brand = useRef<HTMLAnchorElement>(null);
   const navigation = useRef<HTMLElement>(null);
@@ -91,13 +93,38 @@ export default function Header({ homeHref = "", skipTarget = "#studio", currentP
 
   const closeMenu = () => setOpen(false);
 
+  useEffect(() => () => {
+    if (logoTimer.current !== null) clearTimeout(logoTimer.current);
+  }, []);
+
+  const pressLogo = (event: MouseEvent<HTMLAnchorElement>) => {
+    closeMenu();
+    if (!window.matchMedia('(max-width: 767px)').matches ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        event.detail === 0 || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    const destination = new URL(event.currentTarget.href);
+    const samePage = destination.pathname === window.location.pathname &&
+      destination.search === window.location.search && destination.origin === window.location.origin;
+
+    if (logoTimer.current !== null) clearTimeout(logoTimer.current);
+    setLogoPressed(true);
+    if (!samePage) event.preventDefault();
+    logoTimer.current = setTimeout(() => {
+      logoTimer.current = null;
+      setLogoPressed(false);
+      if (!samePage) window.location.assign(destination.href);
+    }, 460);
+  };
+
   return (
     <>
       <a className="skip-link" href={skipTarget}>Skip introduction</a>
       <header className={`site-header inx-header${scrolled ? ' is-scrolled' : ''}${open ? ' is-menu-open' : ''}`}>
         <div className="header-frame">
-          <a ref={brand} className="wordmark" href={`${homeHref}#top`} aria-label="INX Tattoo Studio, return to top" onClick={closeMenu}>
-            <span className="inx-logo-stage"><Image className="inx-logo" src="/inx-logo-navbar.svg" width={156} height={72} alt="INX" priority unoptimized /></span><span className="inx-logo-caption">TATTOO STUDIO<br />LINCOLN, UK</span>
+          <a ref={brand} className="wordmark" href={`${homeHref}#top`} aria-label="INX Tattoo Studio, return to top" onClick={pressLogo}>
+            <span className={`inx-logo-stage${logoPressed ? " is-pressed" : ""}`}><Image className="inx-logo" src="/inx-logo-navbar.svg" width={156} height={72} alt="INX" priority unoptimized /></span><span className="inx-logo-caption">TATTOO STUDIO<br />LINCOLN, UK</span>
           </a>
 
           <nav ref={navigation} id="main-navigation" aria-label="Main navigation" className={open ? 'navigation is-open' : 'navigation'}>
@@ -125,7 +152,7 @@ export default function Header({ homeHref = "", skipTarget = "#studio", currentP
             <span className="inx-book-cover"><small>INX / APPOINTMENTS</small><strong>BOOK</strong></span><span className="inx-book-pages" aria-hidden="true" />
           </a>
           <div className="inx-mobile-quick-links" inert={open}>
-            <a href={`${homeHref}#work`} aria-current={active === 'work' ? 'location' : undefined}>Tattoos</a>
+            <a href={`${homeHref}#coffee`} aria-current={active === 'coffee' ? 'location' : undefined}>INX Coffee Co.</a>
             <a href={`${homeHref}#piercing`} aria-current={active === 'piercing' ? 'location' : undefined}>Piercing</a>
           </div>
           <button
