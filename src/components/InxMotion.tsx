@@ -37,6 +37,7 @@ export default function InxMotion() {
     const targets = new Map<HTMLElement, Reveal>();
     groups.forEach(([selector, mode, stagger]) => {
       document.querySelectorAll<HTMLElement>(selector).forEach((element, index) => {
+        if (mode === 'card' && window.matchMedia('(min-width: 768px)').matches) return;
         if (!targets.has(element)) targets.set(element, { mode, delay: Math.min(index % 4 * stagger, 240) });
       });
     });

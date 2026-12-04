@@ -58,12 +58,13 @@ export default function Header({ homeHref = "", skipTarget = "#studio", currentP
     document.body.style.overflow = 'hidden';
 
     const firstLink = navigation.current?.querySelector<HTMLAnchorElement>('.nav-link');
-    firstLink?.focus();
+    if (navigation.current) navigation.current.scrollTop = 0;
+    firstLink?.focus({ preventScroll: true });
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setOpen(false);
-        toggle.current?.focus();
+        toggle.current?.focus({ preventScroll: true });
         return;
       }
       if (event.key !== 'Tab') return;

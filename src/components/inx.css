@@ -802,3 +802,20 @@
 @media(max-width:767px) and (prefers-reduced-motion:reduce){
  #machine.cinematic-hero .hero-actions .button-bone::before{transition:none}
 }
+
+/* The fixed mobile directory must use the viewport, not a filtered header. */
+@media(max-width:767px){
+ .site-header.inx-header,.site-header.inx-header.is-scrolled,.site-header.inx-header.is-menu-open{
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+ }
+ .site-header.inx-header .navigation{
+  position:fixed;inset:0;width:100%;height:100vh;height:100dvh;max-height:100dvh;
+  box-sizing:border-box;overscroll-behavior-y:contain;
+  -webkit-overflow-scrolling:touch;
+ }
+}
+/* Finish the desktop strip at its last real card. Keep native vertical scrolling. */
+@media(min-width:768px){
+ .inx-flash-track{scroll-snap-type:x proximity;overscroll-behavior-x:auto;touch-action:pan-x pan-y}
+ .inx-flash-track::after{content:none;display:none}
+}
