@@ -279,3 +279,61 @@
     transition: none !important;
   }
 }
+
+/* INX: a one-shot misregistered screenprint that lands as a torn yellow ink stamp.
+   The logo's original size, artwork, accessible name and home link stay intact. */
+.site-header.inx-header .wordmark .inx-logo-stage {
+  position:relative;display:block;flex:none;isolation:isolate;
+  margin:0;padding:0;line-height:0;letter-spacing:0;
+}
+.site-header.inx-header .wordmark .inx-logo-stage .inx-logo {
+  position:relative;z-index:2;transform-origin:50% 55%;
+}
+.inx-logo-stage::before,.inx-logo-stage::after {
+  content:"";position:absolute;pointer-events:none;opacity:0;
+}
+.inx-logo-stage::before {
+  z-index:0;inset:-3px -7px -4px;background:#ffd500;
+  clip-path:polygon(0 13%,8% 9%,10% 1%,24% 5%,39% 0,57% 5%,73% 0,94% 6%,100% 0,98% 36%,100% 51%,97% 65%,100% 91%,83% 96%,64% 92%,43% 100%,30% 95%,13% 100%,4% 92%,0 100%,2% 64%,0 47%,3% 30%);
+  transform:rotate(-4deg) scale(.96);
+}
+.inx-logo-stage::after {
+  z-index:1;inset:0;background:#f4f1e9;
+  -webkit-mask:url('/inx-logo-navbar.svg') center/contain no-repeat;
+  mask:url('/inx-logo-navbar.svg') center/contain no-repeat;
+}
+@keyframes inx-logo-paper-strike {
+  0%{opacity:0;transform:translateX(-7px) rotate(-12deg) scale(.85);clip-path:polygon(0 45%,100% 35%,100% 62%,0 65%)}
+  35%{opacity:1;transform:translateX(2px) rotate(3deg) scale(1.04)}
+  70%{opacity:1;transform:rotate(-6deg) scale(1)}
+  100%{opacity:1;transform:rotate(-4deg) scale(.96)}
+}
+@keyframes inx-logo-ink-strike {
+  0%{transform:none;filter:none}
+  23%{transform:translate(-3px,1px) skewX(-9deg) rotate(-4deg);filter:brightness(0)}
+  48%{transform:translate(2px,-1px) skewX(5deg) rotate(3deg);filter:brightness(0)}
+  75%{transform:rotate(-5deg) scale(.97);filter:brightness(0)}
+  100%{transform:rotate(-4deg) scale(.94);filter:brightness(0)}
+}
+@keyframes inx-logo-ink-echo {
+  0%{opacity:0;transform:translateX(-6px) skewX(-10deg)}
+  24%{opacity:.85;transform:translate(5px,-3px) skewX(8deg)}
+  52%{opacity:.55;transform:translate(-4px,2px) skewX(-6deg)}
+  100%{opacity:0;transform:none}
+}
+@media(hover:hover) and (pointer:fine){
+ .site-header.inx-header .wordmark:hover .inx-logo-stage::before{opacity:1}
+ .site-header.inx-header .wordmark:hover .inx-logo-stage .inx-logo{filter:brightness(0);transform:rotate(-4deg) scale(.94)}
+}
+.site-header.inx-header .wordmark:focus-visible .inx-logo-stage::before{opacity:1}
+.site-header.inx-header .wordmark:focus-visible .inx-logo-stage .inx-logo{filter:brightness(0);transform:rotate(-4deg) scale(.94)}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .site-header.inx-header .wordmark:hover .inx-logo-stage::before{animation:inx-logo-paper-strike .46s cubic-bezier(.2,.75,.25,1) both}
+ .site-header.inx-header .wordmark:hover .inx-logo-stage .inx-logo{animation:inx-logo-ink-strike .46s cubic-bezier(.2,.75,.25,1) both}
+ .site-header.inx-header .wordmark:hover .inx-logo-stage::after{animation:inx-logo-ink-echo .38s ease-out both}
+}
+@media(prefers-reduced-motion:no-preference){
+ .site-header.inx-header .wordmark:focus-visible .inx-logo-stage::before{animation:inx-logo-paper-strike .46s cubic-bezier(.2,.75,.25,1) both}
+ .site-header.inx-header .wordmark:focus-visible .inx-logo-stage .inx-logo{animation:inx-logo-ink-strike .46s cubic-bezier(.2,.75,.25,1) both}
+ .site-header.inx-header .wordmark:focus-visible .inx-logo-stage::after{animation:inx-logo-ink-echo .38s ease-out both}
+}
