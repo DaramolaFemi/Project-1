@@ -108,6 +108,10 @@ export default function ReviewRopeLayout({ children }: { children: ReactNode }) 
     const observer = new ResizeObserver(() => schedule(100));
     observer.observe(el);
     cards.forEach(card => observer.observe(card));
+    // Entrance animations use individual scale, not the existing hover transform.
+    // Track both attachment points for the bounded entrance duration, including delay.
+    const entranceObserver = new MutationObserver(() => schedule(1120));
+    cards.forEach(card => entranceObserver.observe(card, { attributes: true, attributeFilter: ['data-inx-motion'] }));
     el.addEventListener('pointerover', over);
     el.addEventListener('pointerout', out);
     el.addEventListener('transitionend', settle);
@@ -120,6 +124,7 @@ export default function ReviewRopeLayout({ children }: { children: ReactNode }) 
     return () => {
       cancelAnimationFrame(raf);
       observer.disconnect();
+      entranceObserver.disconnect();
       el.removeEventListener('pointerover', over);
       el.removeEventListener('pointerout', out);
       el.removeEventListener('transitionend', settle);
